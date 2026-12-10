@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AI receptionist that did not work</title>
+<meta name="description" content="A post-mortem of LPAI, an AI phone receptionist for London plumbers: what I built, what went wrong, and what I do differently now. Result: 0 paying customers.">
+<link rel="stylesheet" href="case.css">
+</head>
+<body>
+<main>
+<a class="back" href="index.html">&larr; Back to the portfolio</a>
+
+<header>
+<p class="name">Brody Van Keuren</p>
+<h1>The AI receptionist that did not work</h1>
+<p class='verdict bad'>✗ Closed: 0 paying customers</p>
+<p class="lead">In 2026 I built an AI phone receptionist for London plumbers. I built a lot of it. I never got a paying customer. I also never ran one full live call from a real caller to a booked job. This page says what I built, what went wrong, and what I do differently now.</p>
+<p class="note">Source for the result: my project inventory of 1 December 2026 and the project notes. Where I give a reason that no file states, I write "Guess:".</p>
+</header>
+
+<section>
+<h2>Who I am</h2>
+<p>I work in sponsorship and partnerships sales, and in 2026 I started to build with AI agents. I sell for a living, and I still built this before I sold it.</p>
+</section>
+
+<section>
+<h2>The idea</h2>
+<p>A plumber is under a sink or on a roof and cannot answer the phone. Some of those missed calls were real jobs. My idea: an AI takes the call, asks what is wrong and where, and tells the plumber at once. My first version rang back people who filled in a web form. My second version answered inbound calls.</p>
+<p>The AI had to do five things on every call:</p>
+<ul>
+<li><b>Ask one natural question</b> for the problem and the postcode.</li>
+<li><b>Spot an emergency</b> (burst pipe, no water, gas smell) and give safety advice first.</li>
+<li><b>Check the area</b> and send out-of-area callers on politely.</li>
+<li><b>Take the address and property type.</b> For a tenant, it also took the landlord's details.</li>
+<li><b>Book a callback</b> or pass the call to a human, and stop at once if the caller asked not to be called.</li>
+</ul>
+<p>I tested it with real London wording, such as "a loo overflow in a Clapham flat". The test checked that the AI filled in the right fields: issue, property type and postcode.</p>
+<p class="note">Source: the pathway brief and the test notes in the project docs, April 2026.</p>
+</section>
+
+<section>
+<h2>What I built</h2>
+<p>Technologies are named as my project docs name them.</p>
+<div class="tablewrap">
+<table>
+<thead><tr><th scope="col">Part</th><th scope="col">What it was</th><th scope="col">Size and source</th></tr></thead>
+<tbody>
+<tr><td>Website</td><td>One landing page with a savings calculator, pricing, a contact form and payment links.</td><td>Plain HTML, CSS and JavaScript. Source: project README and status notes, Feb to Apr 2026.</td></tr>
+<tr><td>Voice, version 1</td><td>A call flow in Bland.ai, joined to a Make.com scenario that logged each call to a Google Sheet and sent a text.</td><td>21 nodes and 23 edges in the Bland tool. 6 saved spec versions in the files, each with 12 or 13 nodes (I counted them). Source: pathway brief and spec files, Apr 2026.</td></tr>
+<tr><td>Voice, version 2</td><td>My own voice system: Twilio call stream, a Pipecat worker, Deepgram for speech to text, a language model, and Cartesia for the voice. It had 5 tools: check the postcode, save call details, book a callback, hand over to a human, end the call.</td><td>9 Python files, 1,893 lines (I counted). Source: the worker folder and its README, Apr to Jun 2026.</td></tr>
+<tr><td>API</td><td>A FastAPI service with a Postgres database, magic-link login and webhooks for finished calls.</td><td>About 2,000 lines in one file, according to the project notes. The code lived on a server with no git. The archive holds only compiled cache files, so I cannot show this code.</td></tr>
+<tr><td>Dashboard</td><td>A web app for the plumber: calls, clients, money, alerts, booking, settings and sign-up. There was also a desktop build.</td><td>React 19, Vite 7 and Tailwind v4. 14 pages, 17 components, 8 helper files, about 6,600 lines (I counted). Source: dashboard folder, May 2026.</td></tr>
+<tr><td>ROI model</td><td>A written model of how much a missed call costs a plumber, and how many recovered jobs pay for the monthly fee.</td><td>1 document, 21 July 2026. See below.</td></tr>
+<tr><td>Sales plan</td><td>A set of documents for how to sell it. See below.</td><td>Named in the ROI model. I did not open the sales files themselves.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">Source: the PlumberAI project folder, archived 6 December 2026. I counted files and lines on 10 December 2026.</p>
+
+<h3>The voice, as a demo</h3>
+<figure>
+<audio controls preload="none" src="media/lpai_voice_demo.mp3" style="width:100%">Your browser cannot play this audio.</audio>
+<figcaption>Demo voice, made for the pitch. Not a recorded customer call.</figcaption>
+</figure>
+
+<h3>The ROI model: the main assumption</h3>
+<p>The model uses one short equation:</p>
+<p><b>Recovered revenue per month = lost callable leads per month &times; booking rate &times; the plumber's own job value.</b></p>
+<div class="tablewrap">
+<table>
+<thead><tr><th scope="col">Case</th><th scope="col">Leads a month</th><th scope="col">Booking rate</th><th scope="col">Job value</th><th scope="col">Recovered a month</th></tr></thead>
+<tbody>
+<tr><td>Conservative</td><td>4</td><td>30%</td><td>£150</td><td>about £180</td></tr>
+<tr><td>Base</td><td>8</td><td>35%</td><td>£250</td><td>about £700</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">Source: my ROI model, 21 July 2026. All inputs are estimates from public cost guides. None is measured.</p>
+<p>Two logic points I still stand by:</p>
+<ul>
+<li><b>I left out the scary numbers on purpose.</b> The model refuses to use the claim that "85% of callers never call back". It found no traceable study for it. It builds up from a small count of real lost leads instead.</li>
+<li><b>It says when it fails.</b> At the conservative case, the model says the plan "roughly reaches" the middle price tier and is about £17 short. It does not claim more.</li>
+</ul>
+<p>The model also said, in its own words, that my "one recovered job pays for the month" line was asserted and never built. It was written five months after the landing page.</p>
+
+<h3>The sales plan: the structure</h3>
+<p>The ROI model names these parts. I list them from that cross-reference only.</p>
+<ul>
+<li><b>Who to sell to:</b> reactive plumbing firms with 2 to 8 vans, because job value moves the result most.</li>
+<li><b>Price ladder:</b> three monthly tiers. The 21 July model used £99, £197 and £497. Older notes said £297 and £497.</li>
+<li><b>A one-line pitch:</b> "one recovered job pays for the month", plus a battlecard for objections.</li>
+<li><b>A free pilot with a design partner</b>, with a plan to measure recovered revenue and replace every estimate.</li>
+<li><b>A target list</b> of firms. A git note of 28 July 2026 says the pool grew from 12 to 35.</li>
+<li><b>Research and a flaw log.</b> The log called my first website calculator "a scare gimmick": its default said a plumber loses £198,000 a year.</li>
+</ul>
+<p class="note">Source: ROI model sections 0, 3, 8 and 9, and the project git log. A sales-agent folder and an outreach tracker exist. I left them closed, because they hold prospect data.</p>
+</section>
+
+<section>
+<h2>What happened</h2>
+<div class="tablewrap">
+<table>
+<thead><tr><th scope="col">When (2026)</th><th scope="col">What happened</th><th scope="col">Source</th></tr></thead>
+<tbody>
+<tr><td>23 Feb</td><td>First commit: the landing page.</td><td>Git log</td></tr>
+<tr><td>25 Mar</td><td>Payment links went onto the pricing cards. Privacy and consent fixes.</td><td>Git log</td></tr>
+<tr><td>9 Apr</td><td>The Bland call flow and Make.com scenario were done. I saved 6 versions of the call flow in one day. The same status note records a blocker: my Meta ads account was permanently disabled.</td><td>Status notes and git log</td></tr>
+<tr><td>27 to 28 Apr</td><td>I started my own voice system. Its README says "not yet tested". It needed a second server, because the first one was 98% full. I also added a public sign-up page.</td><td>Worker README, git log</td></tr>
+<tr><td>1 and 16 May</td><td>1 May: a switch between language-model providers, a deploy script and a voice survey. 16 May: the voice demo and waitlist pricing.</td><td>Git log</td></tr>
+<tr><td>24 Jun</td><td>I copied the latest voice worker to the server.</td><td>Git log</td></tr>
+<tr><td>21 and 28 Jul</td><td>I wrote the ROI model and grew the target list. Both are sales work, and they came last.</td><td>Git log</td></tr>
+<tr><td>16 Aug</td><td>Last commit. It was an automatic save of unfinished dashboard work.</td><td>Git log</td></tr>
+<tr><td>24 Oct</td><td>The servers I had run my projects on were gone.</td><td>My system notes</td></tr>
+<tr><td>16 Nov</td><td>I marked the project dead. A later system audit lists the phone account as closed (it gives no date).</td><td>Project inventory, system audit</td></tr>
+<tr><td>1 and 6 Dec</td><td>On 1 Dec the product site no longer answered. On 6 Dec I archived the folder.</td><td>Inventory, archive note</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">Size of the history: 42 commits on 11 days, from 23 Feb to 16 Aug 2026 (counted with git). 16 of the 42 are small document edits on one day, so the commit count overstates the work. The last new feature was on 16 May. Source: git log of the project folder.</p>
+<p><b>End state:</b> 0 paying customers. No full live call from a real caller to a booked job. I found no record that a pilot started.</p>
+</section>
+
+<section>
+<h2>What went wrong</h2>
+<p>Most important first. The files do not say why I stopped. A research note in my own system from 1 December says the same: "why LPAI failed is unknown". Every cause below is my reading of the files.</p>
+<ul class="wrong">
+<li><b>1. I built before I sold.</b> The files show a landing page, payment links, two voice systems, an API and a dashboard. They show no signed pilot and no paying customer. The sales documents came in July, five months after the first commit. Guess: each new part felt like progress, and it let me avoid the hard step, which was asking a plumber to say yes.</li>
+<li><b>2. I never tested one full call end to end.</b> My April task list still had these open: the full test from web form to call to record to text, a voice check by two people, a live demo number and a recorded demo call. The own voice system said "not yet tested". Source: status notes, 9 Apr, and worker README.</li>
+<li><b>3. I rebuilt the voice system before I had a customer.</b> I moved from Bland.ai to my own stack in April and May. That added a second server, several new paid services and about 1,900 lines of code. Guess: the simple version was enough to get a first yes, and the rebuild only moved the day of the first call test further away.</li>
+<li><b>4. The ROI model was an estimate, and it came last.</b> It says itself that it is "an estimate, not a measurement". I had no measured numbers because I had no pilot.</li>
+<li><b>5. My only planned way to reach plumbers broke, and I had no second one.</b> The Meta ads account was permanently disabled on or before 9 April. The notes list ideas (search ads, LinkedIn, cold email) and a page for outreach. I found no sign that any of them produced a customer. Guess: this cut off my only planned route to the first plumbers.</li>
+<li><b>6. An unsettled price.</b> The price ladder differed between documents, so I had no single price to test with a plumber.</li>
+<li><b>7. The API code lived in one place that I lost.</b> It was on a server with no git. The archive now holds only compiled cache files for the API. I cannot show or reuse that code.</li>
+<li><b>8. I found no automated tests.</b> The git repo holds 144 files and none is a test file (I checked). My plan listed 10 test scenarios, and the notes show them as not run. The API may have had tests on the server. I cannot check.</li>
+</ul>
+</section>
+
+<section>
+<h2>What I would do differently</h2>
+<ol class="steps">
+<li><b>Sell first.</b> Before any code, ask 10 plumbers if they would pay. Get one written yes for a free pilot with a date.</li>
+<li><b>Run the service by hand first.</b> I would take the calls myself for two weeks. That shows what callers ask, and it proves the ROI inputs.</li>
+<li><b>Test one full call in week one.</b> Real phone, real number, a booked job and a text to the plumber. Everything else waits until this works.</li>
+<li><b>Stay on the simple version.</b> Bland.ai and Make.com were enough for a first customer. I would move to my own stack only when a customer needed it.</li>
+<li><b>Write the ROI model first and measure it.</b> The pilot replaces every estimate with a real number.</li>
+<li><b>Have two ways to find customers.</b> A paid channel can be banned in one day.</li>
+<li><b>Keep all code in git, off one server.</b> If one machine is the only copy, losing it ends the project.</li>
+</ol>
+</section>
+
+<section class="limits">
+<h3>What this does NOT prove</h3>
+<ul>
+<li>It does not prove plumbers do not want an AI receptionist. I found no record that I tested demand with them. A system note of 1 December says funding and price numbers suggest demand is real. Its missed-call rates come only from vendors.</li>
+<li>It does not prove the ROI numbers. They are estimates and were never tested in a pilot.</li>
+<li>It does not prove the voice was good or bad. No two-person voice check is on record. The demo above is a demo, not a customer call.</li>
+<li>It does not prove the code was safe or finished. I found no tests, and I cannot show the API.</li>
+<li>It does not show a sales result. I have no customer, no pilot and no quote.</li>
+<li>Guess: it does not prove I could not have made it work with a different plan. I only know how it ended.</li>
+</ul>
+</section>
+
+<section>
+<h2>What I do now because of it</h2>
+<ol class="steps">
+<li><b>A written spec before any big build.</b> I ask five questions, then save the goal, the one moment the user must feel, the leader to copy, the scope and a pass/fail test. Work starts only from that file. Source: my working rules, 7 December 2026.</li>
+<li><b>Demo before build, with tests.</b> For my AI integration service I built two small demos first: A links a CRM to a spreadsheet and drafts a daily summary, and B drafts a weekly ad report. Nothing sends without approval. The tests passed on 10 December 2026: 13 of 13 for A and 11 of 11 for B. Both run on made-up data. Neither has run on a real client tool yet. Source: the service spec, 10 December 2026.</li>
+<li><b>Research that stops a bad idea before money goes in.</b> On 21 November I researched an AI-hosted TikTok live shop. I opened no account and spent nothing. The research found three TikTok Shop rules that each ended the idea, such as the ban on AI hosts in live shops. I stopped it. Later I reopened a different plan that uses real footage. Source: my research note, 21 November 2026.</li>
+<li><b>Hard gates in my video channels.</b> Each daily video must pass checks first: a frame check, length, loudness, a clear first frame, captions in a safe area, and a read with the sound off. If one check fails, the video is not scheduled. I can cancel any post within 12 hours. I also tested my AI judge against real view counts. Its scores separated hits from flops by only 0.26 points, and two critic runs on the same video differed by 0.52 on average, so I do not use its score to pass or fail a video. Source: my channel operating notes, the judge test summary and the OpenWorks case study, Nov 2026.</li>
+<li><b>A money test with a date.</b> My draft service spec sets a pass/fail bar with a date. If no paid job comes by then, I switch the offer. A plan that cannot fail is not a plan.</li>
+</ol>
+<p class="note">Counts above are from the files named, as of 10 December 2026.</p>
+</section>
+
+<section>
+<h2>Talk to me</h2>
+<p>I want a job where I connect AI to a team's real work, and where I say plainly what worked and what did not. If this page helps you decide, tell me what you would have asked first.</p>
+<div class="talk">
+<a class="btn" href="mailto:career.brody@gmail.com?subject=Your%20case%20study%3A%20AI%20receptionist">Email me about this case study</a>
+<span class="note">career.brody@gmail.com</span>
+</div>
+<p class="note">I left out keys, phone numbers, prospect lists and customer names on purpose. Numbers on this page come from project files of Feb to Dec 2026, read on 10 December 2026.</p>
+</section>
+</main>
+</body>
+</html>

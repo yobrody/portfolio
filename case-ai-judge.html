@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I tested my own AI judge | Brody Van Keuren</title>
+<meta name="description" content="A case study: I tested the AI critic that scored my videos. Its scores moved more between two runs (0.52 on average, 0.65 at the edge) than between a hit and a flop (0.26). So I stopped using it as a gate.">
+<link rel="stylesheet" href="case.css">
+<style>
+.chart{margin:18px 0 6px;overflow-x:auto}
+.chart-hint{display:none;font-size:.85rem;color:var(--muted);margin:0}
+@media(max-width:600px){.chart-hint{display:block}}
+.chart svg{max-width:none}
+.keyline{font-size:1.14rem;margin:0 0 14px}
+tr:target td{background:var(--tag)}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="index.html">&larr; Back to the portfolio</a>
+
+<header>
+<p class="name">Brody Van Keuren</p>
+<h1>I tested my own AI judge</h1>
+<p class="lead">I used an AI critic to score my videos before they posted. Then I tested the critic. Its own scores moved more than the gap between a hit and a flop. So I stopped using it as a gate.</p>
+<p class="verdict bad"><span aria-hidden="true">&#10007;</span> The judge failed my test</p>
+</header>
+
+<section id="who">
+<h2>Who I am</h2>
+<p>I come from sales and video editing. In 2026 I started to run two AI-made video channels with AI agents. I want to work on AI evals: tests that show whether an AI system can be trusted.</p>
+</section>
+
+<section id="problem">
+<h2>The problem</h2>
+<p>I run two short-video channels. Dex is character comedy. Ollie is Roblox-style stories. AI agents make the videos at night.</p>
+<p>Before a video posts, an AI critic scores it from 0 to 10. I call it my AI judge. In my files it is called the critic. A rule said: below 8, fix the video or do not post it.</p>
+<p>A rule like that is only fair if the score means something. I had not checked. So I asked two questions.</p>
+<ul>
+<li><b>Does the score tell hits from flops?</b> A video is a hit if it gets many times its account's usual views.</li>
+<li><b>Is the score steady enough to pass or fail one video?</b> If you score the same video twice, do you get the same number?</li>
+</ul>
+<p class="note">How the critic works: it is an AI model. It reads sheets of video frames (4 per second) with a scoring guide. It scores craft (picture, staging, pace) and appeal (premise, hook, ending, would a viewer send it to a friend). It works from frames, not from the playing video.</p>
+</section>
+
+<section id="method">
+<h2>What I tested</h2>
+<p>I set the rules and read the results. AI helpers did the scoring. Every step was blind: the critic never saw views or account names.</p>
+<ol class="steps">
+<li><b>Pick the videos.</b> For Dex, I took 12 videos from two of the biggest accounts in the niche: 6 hits (5.6 to 9.0 times the account's median views) and 6 flops (0.08 to 0.52 times). I added my own 8 posts. Ollie got the same kind of set.</li>
+<li><b>Hide the answers.</b> Each video got a neutral ID. The critic saw frames only. No views, no names, no other files.</li>
+<li><b>Score it the way the night engine does.</b> One video per critic. The exact live prompt. Two critics per video. That gave 40 scores for 20 videos.</li>
+<li><b>Test 1: hit or flop?</b> Does a hit score higher than a flop? I used AUC. AUC is the chance that a random hit scores higher than a random flop. 0.5 is a coin flip. 1.0 is perfect.</li>
+<li><b>Test 2: my own posts.</b> Do higher scores go with more views? I used rho (rank correlation). It runs from -1 to +1. 0 means no link.</li>
+<li><b>Test 3: noise.</b> How far apart are two critics on the same video? Is that gap bigger than the gap between a hit and a flop? If so, one score cannot fairly pass or fail a video.</li>
+<li><b>Repeat.</b> I ran the test again on new videos (30 Nov and 1 Dec), checked my own posts against real views (5 Dec), and started a test against watch time (7 Dec).</li>
+</ol>
+</section>
+
+<section id="results">
+<h2>What I found</h2>
+<p class="keyline"><b>One score could not fairly pass or fail a video.</b> The score moved more between two runs than between a hit and a flop.</p>
+
+<p class="chart-hint">Swipe the chart sideways to see all of it.</p>
+<div class="chart">
+<div class="tablewrap">
+<svg viewBox="0 0 560 240" width="100%" role="img" aria-labelledby="c-t c-d" style="min-width:520px;display:block" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13">
+<title id="c-t">Scores of 12 leader videos from the 26 November live run, with the noise band</title>
+<desc id="c-d">Hits scored 4.00, 4.77, 4.82, 4.85, 5.26 and 5.31. Flops scored 4.19, 4.47, 4.53, 4.60, 4.74 and 5.39. The two groups overlap. The median hit is 4.83 and the median flop is 4.57, a gap of 0.26. A single score can move by about 0.65 up or down when the video is scored again.</desc>
+<line x1="134.0" y1="40" x2="134.0" y2="222" stroke="var(--line)" stroke-width="1"/>
+<text x="134.0" y="236" text-anchor="middle" fill="var(--muted)">4.0</text>
+<line x1="251.5" y1="40" x2="251.5" y2="222" stroke="var(--line)" stroke-width="1"/>
+<text x="251.5" y="236" text-anchor="middle" fill="var(--muted)">4.5</text>
+<line x1="369.0" y1="40" x2="369.0" y2="222" stroke="var(--line)" stroke-width="1"/>
+<text x="369.0" y="236" text-anchor="middle" fill="var(--muted)">5.0</text>
+<line x1="486.5" y1="40" x2="486.5" y2="222" stroke="var(--line)" stroke-width="1"/>
+<text x="486.5" y="236" text-anchor="middle" fill="var(--muted)">5.5</text>
+<text x="8" y="20" fill="var(--muted)">Score from the critic (out of 10). One dot = one leader video.</text>
+<path d="M268.0 52 V46 H329.1 V52" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="337.1" y="49" fill="var(--ink)" font-weight="600">hit-vs-flop gap 0.26</text>
+<text x="8" y="75" fill="var(--muted)">Hits</text>
+<text x="8" y="130" fill="var(--muted)">Flops</text>
+<circle cx="134.0" cy="95" r="6" fill="var(--ok)" stroke="var(--bg)" stroke-width="1.5"/>
+<circle cx="314.9" cy="95" r="6" fill="var(--ok)" stroke="var(--bg)" stroke-width="1.5"/>
+<circle cx="326.7" cy="87" r="6" fill="var(--ok)" stroke="var(--bg)" stroke-width="1.5"/>
+<circle cx="333.7" cy="103" r="6" fill="var(--ok)" stroke="var(--bg)" stroke-width="1.5"/>
+<circle cx="430.1" cy="95" r="6" fill="var(--ok)" stroke="var(--bg)" stroke-width="1.5"/>
+<circle cx="441.8" cy="95" r="6" fill="var(--ok)" stroke="var(--bg)" stroke-width="1.5"/>
+<rect x="173.2" y="144.5" width="11" height="11" fill="var(--bad)" stroke="var(--bg)" stroke-width="1.5"/>
+<rect x="238.9" y="144.5" width="11" height="11" fill="var(--bad)" stroke="var(--bg)" stroke-width="1.5"/>
+<rect x="253.10000000000002" y="144.5" width="11" height="11" fill="var(--bad)" stroke="var(--bg)" stroke-width="1.5"/>
+<rect x="269.5" y="144.5" width="11" height="11" fill="var(--bad)" stroke="var(--bg)" stroke-width="1.5"/>
+<rect x="302.4" y="144.5" width="11" height="11" fill="var(--bad)" stroke="var(--bg)" stroke-width="1.5"/>
+<rect x="455.1" y="144.5" width="11" height="11" fill="var(--bad)" stroke="var(--bg)" stroke-width="1.5"/>
+<line x1="329.1" y1="79" x2="329.1" y2="111" stroke="var(--ink)" stroke-width="2" stroke-dasharray="3 2"/>
+<line x1="268.0" y1="134" x2="268.0" y2="166" stroke="var(--ink)" stroke-width="2" stroke-dasharray="3 2"/>
+<text x="134.0" y="121" text-anchor="start" fill="var(--muted)">lowest score: a hit</text>
+<text x="460.6" y="178" text-anchor="end" fill="var(--muted)">highest score: a flop</text>
+<path d="M145.7 199 V211 M145.7 205 H451.3 M451.3 199 V211" fill="none" stroke="var(--warn)" stroke-width="2.5"/>
+<circle cx="298.5" cy="205" r="4" fill="var(--warn)"/>
+<text x="461.3" y="209" fill="var(--warn)" font-weight="600">noise: ±0.65</text>
+</svg>
+</div>
+<p class="note">Dex leader videos, live run of 26 Nov 2026. Each dot is the mean of two critic scores. Circles are hits. Squares are flops. The dashed line in each row is the group median. The orange bar is the noise: where one score could land if I scored the video again. The two groups overlap. The highest score in the set (5.39) went to a flop. Hits scored 4.00, 4.77, 4.82, 4.85, 5.26, 5.31. Flops scored 4.19, 4.47, 4.53, 4.60, 4.74, 5.39. Source: critic calibration notes, 26 Nov 2026 (live setup, 40 scores).</p>
+</div>
+
+<div class="tablewrap">
+<table>
+<thead><tr><th scope="col">Number</th><th scope="col">What it is</th><th scope="col">Sample and source</th></tr></thead>
+<tbody>
+<tr id="r-noise"><td>0.52</td><td>Average gap between two critics scoring the same Dex video, on a 10-point scale. The largest gap was 1.88.</td><td>20 videos, 2 critics each. Source: critic calibration notes, 26 Nov 2026. I recomputed it from the 40 raw score files on 10 Dec 2026.</td></tr>
+<tr id="r-band"><td>0.65</td><td>The noise band. A two-critic average moves by up to this much, up or down, in about 95 of 100 re-scores (2 standard deviations).</td><td>Same 20 videos. Source: same notes. Recomputed on 10 Dec 2026: 0.65.</td></tr>
+<tr id="r-gap"><td>0.26</td><td>Gap between the median hit (4.83) and the median flop (4.57).</td><td>6 hits, 6 flops. Source: same notes. Recomputed on 10 Dec 2026: 0.26.</td></tr>
+<tr id="r-auc"><td>0.69</td><td>AUC, hit vs flop, Dex. The first test (3 videos shown side by side) gave 0.83. It fell to 0.69 in the live setup, on the same 12 videos.</td><td>6 hits + 6 flops. Source: same notes. Recomputed on 10 Dec 2026: 0.69.</td></tr>
+<tr id="r-own-dex"><td>0.38</td><td>rho, my 8 Dex posts: critic score vs YouTube views at 48 hours. At 8 posts this could easily be luck (my estimate: about a 1-in-3 chance).</td><td>8 posts. Source: same notes. Recomputed on 10 Dec 2026: 0.38.</td></tr>
+<tr id="r-ollie"><td>0.46</td><td>AUC, hit vs flop, Ollie, with the live scoring guide read by eye. Median score: hits 4.5, flops 4.6, my stories 4.7. A 19.5 million-view hit scored 3.95.</td><td>6 hits + 6 flops, plus 5 usable stories of mine. Source: critic calibration notes, 26 Nov 2026.</td></tr>
+<tr id="r-repeat"><td>0.66 and 0.48</td><td>AUC on a second, larger leader set (Dex and Ollie). The 0.66 had 8 hits and 8 flops. Both are weak.</td><td>16 videos per channel. Source: critic calibration notes, 30 Nov 2026.</td></tr>
+<tr id="r-rater"><td>1.13</td><td>Average gap between two raters on Dex in the 1 Dec round (Ollie: 0.36). The largest Dex gap was 3.18. The noise did not shrink with Opus raters.</td><td>9 Dex videos and 9 Ollie videos, 2 raters each. Source: competitor benchmark of 1 Dec 2026. I re-ran the scoring script on 10 Dec 2026: same numbers.</td></tr>
+<tr id="r-niche"><td>-0.6 and +0.49</td><td>rho of score vs views on leader videos, 1 Dec round: Dex and Ollie. The Dex videos with the top score (7.57) had 11,000 to 18,000 views. A video with 1.1 million views scored 5.65.</td><td>6 videos each. Source: competitor benchmark of 1 Dec 2026. I recomputed them from the scores and public view counts on 10 Dec 2026: -0.64 and +0.49.</td></tr>
+<tr id="r-own-ollie"><td>-0.05</td><td>rho, my Ollie posts: critic score vs YouTube views, all posts at least 48 hours old. Scores ran from 3.5 to 8.7. Views stayed between 1,063 and 2,629.</td><td>12 posts. Source: critic bar review of 5 Dec 2026 and my own-posts table. I recomputed it on 10 Dec 2026: -0.05.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Is the front-page line right?</h3>
+<p>My first summary line said: two runs of the critic on the same video differed by 0.65 points, but a hit and a flop differed by only 0.26. I rechecked it. The 0.26 is exact. The 0.65 needed a correction. It is the noise band, not the average gap between two runs. The average gap is 0.52. The front page now says 0.52. Both numbers are bigger than 0.26, so the conclusion stands.</p>
+<p>Not every later result was bad for the critic. Some lines of the scoring guide (premise, escalation, readable with the sound off) did better than the total, with hit-vs-flop AUC between 0.75 and 0.88. That was on 6 hits and 6 flops, and the noise was bigger than the gap. A fair summary is "weak and noisy", not "proven useless".</p>
+</section>
+
+<section id="checks">
+<h2>The checks</h2>
+<p>These are the things I did so the test would be fair.</p>
+<ul>
+<li><b>Blind scoring.</b> The critic got neutral IDs and frames only. My own posts were mixed in with the leaders.</li>
+<li><b>Same setup as production.</b> My first run showed three videos side by side. Critics scored about 1 point higher that way. The night engine shows one video at a time. So I ran the test again in that setup.</li>
+<li><b>Hits and flops set by the account's own median.</b> A hit has far more views than its account's median, and a flop far fewer. In the 26 Nov set, hits had 5.6 to 9.0 times the median and flops 0.08 to 0.52 times. The weekly re-test uses 2 times and 0.5 times. Each video was at least 7 days old and used once.</li>
+<li><b>Totals recomputed in code.</b> I never took the critic's own sum. A check also confirmed that its total matched its line scores.</li>
+<li><b>A broken post left out, and said so.</b> One Dex episode got 5 views on YouTube, and Studio showed 0 unique viewers. That is a platform failure, not a quality signal. I left it out of the views test.</li>
+<li><b>No faked numbers.</b> The engine's own measured lines could not run on other people's videos. The tool skipped them. I did not fill them in.</li>
+<li><b>A pass bar written before the result.</b> For the watch-time test (below), I fixed the pass rule on 7 Dec, before any result.</li>
+<li><b>I recomputed the key numbers from the raw score files on 10 Dec 2026.</b> They matched.</li>
+</ul>
+</section>
+
+<section id="wrong">
+<h2>What went wrong</h2>
+<ul class="wrong">
+<li><b>My first test flattered the critic.</b> In the side-by-side run it scored AUC 0.83 and I switched it on for Dex. In the live setup the same episode scored 1.2 points lower, so I switched it off again at 14:22 the same day. The honest AUC was 0.69.</li>
+<li><b>I compared two different instruments (Ollie).</b> The engine scores some lines with code. My test scored them by eye. One story got 8.7 from the engine and 6.03 by eye. So I withdrew my plan to rescale the bar. The engine's measured lines could not run on other people's videos, so Ollie's bar of 8 was never set from the leaders. Every leader video I scored is under 6.</li>
+<li><b>I kept a hard bar after my own result.</b> The test said one score could not fairly decide a video. The bar of 8 stayed until 5 Dec for Ollie. I also applied it to Dex from 3 Dec. On 5 Dec one Dex night used 11 helper runs and most of that night's usage budget. One video was held at 6.8. The 6 Dec slot stayed empty until I said to post.</li>
+<li><b>My summary line was loose.</b> I wrote "two critics differ by about 0.65". The exact figure is 0.52 on average, and 0.65 is the noise band (see above).</li>
+<li><b>Later rounds did not rescue the critic.</b> On 1 Dec the two raters on one Dex post scored 4.88 and 8.06. The noise was larger, not smaller.</li>
+<li><b>Views were a thin yardstick.</b> My own posts all sat between about 1,000 and 4,000 YouTube views, whatever the score. If views barely move, no score can be proven right or wrong. I saw this late.</li>
+<li><b>A labelling bug in my watch-time log.</b> I found it on 10 Dec while checking numbers for this page. One Dex video carries another episode's score. It is not fixed yet. So I do not quote the first watch-time numbers.</li>
+</ul>
+</section>
+
+<section id="limits-section">
+<h2>What this does NOT prove</h2>
+<div class="limits" id="limits">
+<h3>Limits</h3>
+<ul>
+<li><b>Small samples.</b> 6 to 8 hits and 6 to 8 flops per channel, 8 own Dex posts, 5 usable Ollie posts, 9 videos per channel in the 1 Dec round. With 6 hits and 6 flops, an AUC of 0.69 could really be anywhere from about 0.4 to 1.0 (my own rough estimate).</li>
+<li><b>One niche.</b> Short, AI-made animated videos on TikTok and YouTube Shorts. Two channels, and two leader accounts for each. The two Ollie leader accounts are probably one operator.</li>
+<li><b>One judge design.</b> One scoring guide, frames only (no sound, no title), and the AI models of the time (Sonnet at first, Opus later). A different judge could do better. I did not test one.</li>
+<li><b>Views are a noisy answer key.</b> The platform's first test batch, topic, title, followers and post age all move views. Some leader hits are older than the flops. For Dex, the leaders' numbers are TikTok views and mine are YouTube views, so each set is compared inside itself.</li>
+<li><b>It does not show the critic is useless.</b> It may still catch broken videos. I did not test that. Hard checks catch them now.</li>
+<li><b>It does not show that no score could ever work.</b> My own views were so flat that this test could not have seen a link, even if there was one.</li>
+<li><b>Comparing noise with a gap is a rule of thumb.</b> It is not a formal test.</li>
+<li><b>No human comparison.</b> I did not check whether human judges agree with each other more than the AI critics did.</li>
+</ul>
+</div>
+</section>
+
+<section id="changed">
+<h2>What I changed because of it</h2>
+<ul>
+<li><b>The score no longer passes or fails a video (5 Dec 2026).</b> Hard checks decide: video check, quality check, length, loudness, a clear first frame, readable with the sound off. Any failure means the video does not post.</li>
+<li><b>One critic runs once.</b> No second critic, no fix rounds for the score. Its score and ranked problems are logged. I expected this to save most of the critic runs.</li>
+<li><b>Scoring only in the live setup.</b> One video per critic, the live prompt, two critics.</li>
+<li><b>A weekly re-test.</b> Every Monday: fresh leader videos and my new posts. The weekly run can flag a weak line of the scoring guide. It never changes the guide by itself. It flags only after a fixed rule is met (at least 15 own posts and 16 leader videos, three weeks in a row), and a person decides.</li>
+<li><b>A watch-time test with a fixed pass bar.</b> I test the score against how long viewers keep watching, not against views. It passes only if rho is at least 0.35, with at least 30 posts per channel, and the same direction on both channels. If it fails, I retire the 1-to-10 score and keep only the hard checks.</li>
+<li><b>A log-only test of the script score</b> (before any video is made), 5 Dec to 2 Jan 2027.</li>
+</ul>
+</section>
+
+<section id="stands">
+<h2>Where it stands</h2>
+<p>As of 10 Dec 2026, the critic score is logged and shown. It does not block anything. The hard checks decide.</p>
+<p id="r-retention">The watch-time test is running. On 7 Dec, 18 posts per channel had watch-time data. The test needs 30. 7 Dex posts and 13 Ollie posts also had a critic score. That is too few for a result. Source: critic watch-time test notes, 7 Dec 2026.</p>
+<p>Next checks: 14 Dec 2026 (the weekly re-test) and 2 Jan 2027 (the watch-time decision). I do not claim the AI judge works. I do not claim it fails everywhere. I claim only this: in my setup, I tested it before I trusted it, and it did not earn the right to be a gate.</p>
+<p class="note">All numbers on this page come from my critic test notes and score files of 26 Nov to 7 Dec 2026. Leader accounts are public accounts in the same niche.</p>
+</section>
+
+<section id="talk">
+<h2>Talk to me</h2>
+<p>I am looking for work in AI evals. If you test AI systems, I would like to hear how you do it.</p>
+<div class="talk">
+<a class="btn" href="mailto:career.brody@gmail.com?subject=Your%20case%20study%3A%20AI%20judge%20test">Email me about this case study</a>
+<a href="index.html">Back to the portfolio</a>
+</div>
+</section>
+</main>
+</body>
+</html>
