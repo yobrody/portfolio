@@ -1,0 +1,9 @@
+@font-face{font-family:S;src:url(media/schibsted.ttf) format("truetype");font-weight:400 800;font-display:swap}
+:root{--bg:#fff;--card:#fff;--line:#e4e4e4;--ink:#111;--text:#111;--muted:#666;--accent:#111;--tag:#fff1bf;color-scheme:light}
+body{background:#fff;color:#111;font-family:S,system-ui,sans-serif}
+h1,h2,h3,.name{font-family:S,system-ui,sans-serif;letter-spacing:-.015em;color:#111}
+a{color:#111;text-decoration:underline;text-decoration-color:#ffc400;text-decoration-thickness:2px;text-underline-offset:4px}
+.btn{background:#111;color:#fff;border-radius:4px;text-decoration:none}
+.sample{border:0;border-left:4px solid #ffc400;border-radius:0}
+.plan{grid-template-columns:1fr}
+.plan>div{border:0;border-top:2px solid #111;border-radius:0;padding:12px 0}

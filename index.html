@@ -3,595 +3,95 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Brody Van Keuren — outbound sales and AI workflows</title>
-<meta name="description" content="Outbound sales (cold calls and emails) plus AI workflows that draft the pipeline summary. Real numbers, including the failures. Looking for an SDR or BDR role at an AI startup.">
-<meta name="theme-color" content="#2f5bd3">
-<meta property="og:title" content="Brody Van Keuren — outbound sales and AI workflows">
-<meta property="og:description" content="Outbound sales (cold calls and emails) plus AI workflows that draft the pipeline summary. Real numbers, including the failures.">
-<meta property="og:type" content="website">
+<title>Brody Van Keuren, SDR</title>
+<meta name="description" content="I make cold calls now. I want to make yours. SDR or BDR, AI startups, London or remote.">
+<meta property="og:title" content="Brody Van Keuren, SDR">
 <meta property="og:image" content="https://yobrody.github.io/portfolio/og-image.png">
-<meta property="og:url" content="https://yobrody.github.io/portfolio/">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://yobrody.github.io/portfolio/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f5bd3'/%3E%3Cpath d='M8 17l5 5 11-12' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
-:root{
-  --bg:#f7f6f3; --card:#ffffff; --ink:#1c1c1e; --muted:#5d5d63; --line:#e4e2dc;
-  --accent:#2f5bd3; --tag:#eef1fb; --tagink:#2f4aa0;
-  --ok:#1f7a4d; --bad:#a8451a; --pause:#5d5d63; --head:ui-serif,Georgia,"Times New Roman",serif;
-  color-scheme:light;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#121214; --card:#1c1c20; --ink:#ececef; --muted:#a3a3ab; --line:#2c2c32;
-    --accent:#7d9bff; --tag:#232a40; --tagink:#b5c4ff;
-    --ok:#6fd09a; --bad:#f2a173; --pause:#a3a3ab; color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#121214; --card:#1c1c20; --ink:#ececef; --muted:#a3a3ab; --line:#2c2c32;
-  --accent:#7d9bff; --tag:#232a40; --tagink:#b5c4ff;
-  --ok:#6fd09a; --bad:#f2a173; --pause:#a3a3ab; color-scheme:dark;
-}
+@font-face{font-family:S;src:url(media/schibsted.ttf) format("truetype");font-weight:400 800;font-display:swap}
 *{box-sizing:border-box}
-html{scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);
-  font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-a{color:var(--accent)}
-[hidden]{display:none !important}
-h1,h2{font-family:var(--head)}
-.bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.bar-in{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.bar-name{font-family:var(--head);font-weight:700;font-size:17px;white-space:nowrap}
-.bar-promise{color:var(--muted);font-size:14px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar-links a:not(.btn){padding:8px 2px}
-.bar-links{display:flex;align-items:center;gap:6px 14px;font-size:14px;margin-left:auto;flex-wrap:wrap}
-.wrap{max-width:1080px;margin:0 auto;padding:36px 16px 64px}
-h1{font-size:clamp(30px,5.2vw,46px);line-height:1.1;margin:0 0 12px;letter-spacing:-.02em;max-width:820px;text-wrap:balance}
-.lede{font-size:18px;color:var(--muted);max-width:740px;margin:0 0 8px}
-.want{font-size:16px;max-width:740px;margin:0 0 22px}
-.want b{color:var(--ink)}
-.btn{display:inline-block;border:1px solid var(--accent);background:var(--accent);color:var(--bg);border-radius:999px;padding:7px 16px;font-size:14.5px;text-decoration:none;font-weight:600}
-.btn.alt{background:transparent;color:var(--accent)}
-.btn.small{padding:6px 14px;font-size:14px}
-@media (max-width:760px){.btn{padding:11px 18px}.btn.small{padding:10px 16px}.filters button{padding:10px 16px}.cta-row a:not(.btn),.links a{padding:6px 0;display:inline-block}}
-.proofs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 26px;padding:0;list-style:none}
-.proofs li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
-.big{font-family:var(--head);font-size:30px;line-height:1.05;font-weight:700}
-.big.bad{color:var(--bad)}
-.proofs span.cap{font-size:14px;color:var(--muted)}
-.proofs a{color:inherit}
-.strip{margin:0 0 26px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.strip svg{width:100%;max-width:640px;height:auto;display:block}
-.strip figcaption{font-size:13.5px;color:var(--muted);margin-top:10px;max-width:760px}
-.strip figcaption b{color:var(--ink)}
-.selling{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:12px 16px;margin:0 0 20px;max-width:820px}
-.selling h2{margin:0 0 6px;font-size:18px}
-.selling ul{margin:0;padding-left:18px}
-.selling li{margin:0 0 4px}
-.selling .note{margin:6px 0 0;font-size:14px;color:var(--muted)}
-.cta{display:grid;grid-template-columns:3fr 2fr;gap:16px;margin:0 0 28px}
-.cta-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
-.cta-box.second{background:transparent}
-.cta-label{margin:0;font-size:15px}
-.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:auto;font-size:14.5px}
-.how{border-left:3px solid var(--accent);padding:4px 0 4px 14px;max-width:760px;margin:0 0 32px}
-.how strong{display:block}
-.timeline{max-width:760px;margin:0 0 34px}
-.timeline h2{margin:0 0 10px;font-size:22px}
-.tl{display:grid;grid-template-columns:150px 1fr;gap:4px 16px;padding:10px 0;border-top:1px solid var(--line)}
-.tl:last-child{border-bottom:1px solid var(--line)}
-.tl-when{font-family:var(--head);font-weight:600;color:var(--accent)}
-.tl-what{margin:0}
-.sec-h{font-size:22px;margin:0 0 12px}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
-.filters button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer}
-.filters button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
-.filters button:focus-visible,a:focus-visible,video:focus-visible,audio:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr));gap:20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;border-top:4px solid var(--pause)}
-.card.ok{border-top-color:var(--ok)}
-.card.bad{border-top-color:var(--bad)}
-.media{background:#000;display:flex;justify-content:center;align-items:center}
-.media video,.media img{width:100%;display:block;max-height:420px;object-fit:contain}
-.media.tall video{width:auto;max-width:100%;height:420px}
-.media.audio{background:var(--tag);padding:18px 14px}
-.media.audio audio{width:100%}
-.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
-.proof{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:0;font-size:13px}
-.mark{font-weight:700}
-.mark.ok{color:var(--ok)}
-.mark.bad{color:var(--bad)}
-.mark.pause{color:var(--pause)}
-.proof .num{color:var(--muted)}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tag{background:var(--tag);color:var(--tagink);font-size:12px;border-radius:6px;padding:2px 8px}
-h2.ct{font-size:19px;margin:2px 0 0;line-height:1.25}
-.what{margin:0}
-dl{margin:4px 0 0;display:grid;grid-template-columns:64px 1fr;gap:4px 10px;font-size:14.5px}
-dt{color:var(--muted);font-weight:600}
-dd{margin:0}
-.limit{margin:2px 0 0;font-size:13.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
-.limit b{color:var(--ink)}
-.links{margin-top:auto;padding-top:8px;font-size:14.5px;display:flex;flex-wrap:wrap;gap:6px 16px}
-a.src{text-decoration:underline dotted;text-underline-offset:3px;color:inherit}
-a.src:hover{color:var(--accent)}
-.more{margin:26px 0 0;font-size:15.5px}
-footer{margin-top:44px;color:var(--muted);font-size:14px;max-width:760px}
-.foot-contact{margin:0 0 10px;display:flex;flex-wrap:wrap;gap:4px 16px}
-@media (max-width:760px){ .proofs{grid-template-columns:1fr} .cta{grid-template-columns:1fr} .tl{grid-template-columns:1fr;gap:0} .bar-promise{display:none} .bar-in{gap:8px} .bar-name{font-size:16px} .bar-links{gap:4px 10px;font-size:13.5px} .bar .btn.small{padding:8px 12px} .bar-links .hide-s{display:none} }
-@media (max-width:420px){ .grid{grid-template-columns:1fr} .media.tall video{height:360px} }
-@media (prefers-reduced-motion:reduce){ *{scroll-behavior:auto !important} }
+body{margin:0;background:#fff;color:#111;font:19px/1.55 S,system-ui,sans-serif}
+main,header,footer{max-width:680px;margin:0 auto;padding:0 22px}
+header{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:24px;font-size:16px}
+a{color:inherit;text-decoration-thickness:2px;text-decoration-color:#ffc400;text-underline-offset:4px}
+a:hover{background:#ffc400}
+h1{font-size:clamp(38px,7.4vw,62px);line-height:1.04;letter-spacing:-.025em;font-weight:800;margin:72px 0 26px}
+h2{font-size:clamp(25px,4.4vw,32px);line-height:1.15;letter-spacing:-.015em;font-weight:800;margin:96px 0 18px}
+mark{background:linear-gradient(transparent 62%,#ffc400 62%,#ffc400 92%,transparent 92%);color:inherit}
+.lead{font-size:23px;line-height:1.45}
+dl{margin:28px 0 0}
+dt{font-weight:800;margin-top:28px}
+dd{margin:4px 0 0}
+.when{font-weight:400;color:#666}
+video{width:100%;display:block;margin:28px 0 8px;background:#111}
+.small{font-size:15px;color:#666}
+.close{font-size:25px;line-height:1.4}
+footer{margin-top:96px;padding-bottom:48px;font-size:15px;color:#666}
+.quick{border-top:3px solid #111;border-bottom:3px solid #111;padding:16px 0;margin-top:44px}
+.quick p{margin:6px 0}
+details{border-top:1px solid #ddd}
+details:last-of-type{border-bottom:1px solid #ddd}
+summary{cursor:pointer;font-weight:800;padding:16px 34px 16px 0;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:28px}
+details[open] summary::after{content:"\2212"}
+summary:hover{background:#fff1bf}
+details p{margin:0 0 18px}
+.me{width:132px;height:132px;border-radius:50%;object-fit:cover;display:block;margin:44px 0 -40px}
+audio{width:100%;margin-top:18px}
 </style>
 </head>
 <body>
-<header class="bar">
-  <div class="bar-in">
-    <span class="bar-name">Brody Van Keuren</span>
-    <span class="bar-promise">Outbound sales, plus AI workflows that I test.</span>
-    <nav class="bar-links" aria-label="Contact">
-      <a href="https://github.com/yobrody">GitHub</a>
-      <a href="https://www.linkedin.com/in/brody-van-keuren-240887337" rel="noopener">LinkedIn</a>
-      <!--CV-ON: <a href="cv.pdf">CV (PDF)</a> -->
-      <a class="btn small" href="mailto:career.brody@gmail.com?subject=Your%20portfolio">Email me</a>
-    </nav>
-  </div>
-</header>
+<header><b>Brody Van Keuren</b><span><a href="mailto:career.brody@gmail.com">Email</a> &nbsp; <a href="https://www.linkedin.com/in/brody-van-keuren-240887337">LinkedIn</a></span></header>
+<main>
 
-<div class="wrap">
-  <h1>I do outbound sales, and I direct AI to build tools for it.</h1>
-  <p class="lede">Brody Van Keuren. I run cold calls and cold emails for a company that runs real estate investor conferences (part-time, now). Since 2026 I also direct AI agents: they run two video channels, and one connector drafts a CRM pipeline summary. This page shows what passed and what failed.</p>
-  <p class="want"><b>Looking for:</b> an SDR or BDR role at an AI startup, remote or in London.</p>
-  <p class="want sales"><b>For sales teams:</b> read <a href="sdr.html">how I would work as your SDR</a> (my first 90 days and sample outreach), or start with the <a href="#crm">CRM assistant</a>: Claude reads a CRM and a spreadsheet and drafts the daily pipeline summary. A person reviews and sends. Tested on sample data, no client use yet.</p>
+<!--PHOTO <img class="me" src="media/me.jpg" alt="Brody Van Keuren"> PHOTO-->
+<h1>Hi, it’s Brody. I know I’m calling <mark>out of the blue.</mark></h1>
+<p class="lead">I cold call and email investors part-time right now, and I want a full-time SDR or BDR job at an AI startup, in London or remote.</p>
+<!--CALL <p><b>Hear me open a call</b></p><audio controls preload="none" src="media/opener.mp3"></audio> CALL-->
 
-  <section class="selling" aria-labelledby="sell-h">
-    <h2 id="sell-h">My selling work</h2>
-    <ul>
-      <li><b>Cold calls and cold emails</b> to prospective sponsors and attendees: family offices, registered investment advisers and private investors.</li>
-      <li><b>Research and qualify</b> sponsors before I contact them, then build sponsor and delegate pipelines.</li>
-      <li><b>CRM discipline:</b> records, outreach activity and follow-ups kept in GoHighLevel, and meeting notes written so the next conversation starts in the right place.</li>
-    </ul>
-    <p class="note">I do not show quota or meeting numbers on this page. <a href="sdr.html">See my first 90 days and sample outreach.</a></p>
-  </section>
+<h2>“What would stop me hiring you?”</h2>
+<p>Pick the one you’re thinking.</p>
+<details><summary>“I’m busy.”</summary><p>That’s fair, so I will be quick. I make cold calls now and I want to make yours. Can I send you two times for a fifteen minute call, and you pick one or neither?</p></details>
+<details><summary>“You haven’t sold software.”</summary><p>No, I haven’t. I sell to investors and sponsors, and before that I sold on a shop floor. I would need to learn your product and your buyer, so test me on it after my first week.</p></details>
+<details><summary>“What are your numbers?”</summary><p>I don’t have quota numbers I can show you. What you can check is how I open a call, how I write an email and how I take feedback, and a role play would show you all three.</p></details>
+<details><summary>“AI does SDR work now.”</summary><p>It can do the research and the first draft, and I’d use it for that. Someone still has to ring a stranger and listen to what they say, and I want to be that person.</p></details>
+<details><summary>“Send me an email.”</summary><p>Sure. It will be short. <a href="sdr.html">Here is how I write one</a>, with a made-up company.</p></details>
 
-  <ul class="proofs" aria-label="Three numbers">
-    <li><span class="big"><a class="src" href="sources.html#connectors">13 of 13</a></span><span class="cap">automatic tests passed on my CRM assistant (21 Dec). It reads a CRM and a spreadsheet and drafts the daily pipeline summary. Sample data, no client yet.</span></li>
-    <li><span class="big"><a class="src" href="sources.html#views">83K</a></span><span class="cap">YouTube views on two channels that AI agents run for me, in 5 weeks. Small and real. Best single video: 4,163.</span></li>
-    <li><span class="big bad"><a class="src" href="sources.html#runs">2 of 63</a></span><span class="cap">daily agent runs were clean from start to finish. I log every run, including the bad ones.</span></li>
-  </ul>
+<h2>“Have you done outbound?”</h2>
+<p>Yes. Cold calls and cold emails since December 2025, and shop floor selling before that.</p>
+<dl>
+<dt>Partnerships and sponsorship, investor conferences <span class="when">London, Dec 2025 to now, part-time</span></dt>
+<dd>I cold call and email family offices, investment advisers and private investors. I research each sponsor before I get in touch, keep the pipeline in GoHighLevel, and write up every meeting.</dd>
+<dt>Bookseller, Barnes &amp; Noble <span class="when">Aug 2021 to Feb 2022</span></dt>
+<dd>I recommended books and signed people up for memberships. They named me Bookseller of the Month.</dd>
+<dt>Also: head baker, a London bagel shop <span class="when">Mar to Aug 2026</span></dt>
+<dd>I had the early shift from 4:30am and made about 2,500 bagels a day. I was the flagship shop’s only full-time baker, and I covered the till and front of house too.</dd>
+<dt>BSc Management with Marketing, 2:1 <span class="when">Royal Holloway, 2022 to 2025</span></dt>
+</dl>
 
-  <figure class="strip">
-    <svg class="runs" viewBox="0 0 565 25" role="img" aria-labelledby="runs-t runs-d" preserveAspectRatio="xMinYMid meet"><title id="runs-t">The 63 logged daily runs, 15 Nov to 20 Dec 2026</title><desc id="runs-d">Each column is one run. Top row: ran without help. Middle row: passed the hard checks first time. Bottom row: post live on both platforms. Green is yes, orange is no, grey is not known. Only two columns are green in all three rows.</desc>
-<rect x="0" y="0" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="0" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="0" y="18" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="9" y="0" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="9" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="9" y="18" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="18" y="0" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="18" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="18" y="18" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="27" y="0" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="27" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="27" y="18" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="36" y="0" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="36" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="36" y="18" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="45" y="0" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="45" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="45" y="18" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="54" y="0" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="54" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="54" y="18" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="63" y="0" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="63" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="63" y="18" width="7" height="7" rx="1.5" fill="var(--line)"/>
-<rect x="72" y="0" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="72" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="72" y="18" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="81" y="0" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="81" y="9" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="81" y="18" width="7" height="7" rx="1.5" fill="var(--line)"/>
-<rect x="90" y="0" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="90" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="90" y="18" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="99" y="0" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="99" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="99" y="18" width="7" height="7" rx="1.5" fill="var(--line)"/>
-<rect x="108" y="0" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="108" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="108" y="18" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="117" y="0" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="117" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="117" y="18" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="126" y="0" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="126" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="126" y="18" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="135" y="0" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="135" y="9" width="7" height="7" rx="1.5" fill="var(--line)"/>
-<rect x="135" y="18" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="144" y="0" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="144" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="144" y="18" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="153" y="0" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="153" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="153" y="18" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="162" y="0" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="162" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="162" y="18" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="171" y="0" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="171" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="171" y="18" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="180" y="0" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="180" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="180" y="18" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="189" y="0" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="189" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="189" y="18" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="198" y="0" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="198" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="198" y="18" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="207" y="0" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="207" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="207" y="18" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="216" y="0" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="216" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="216" y="18" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="225" y="0" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="225" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="225" y="18" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="234" y="0" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="234" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="234" y="18" width="7" height="7" rx="1.5" fill="var(--line)"/>
-<rect x="243" y="0" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="243" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="243" y="18" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="252" y="0" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="252" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="252" y="18" width="7" height="7" rx="1.5" fill="var(--line)"/>
-<rect x="261" y="0" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="261" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="261" y="18" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="270" y="0" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="270" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="270" y="18" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="279" y="0" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="279" y="9" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="279" y="18" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="288" y="0" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="288" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="288" y="18" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="297" y="0" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="297" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="297" y="18" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="306" y="0" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="306" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="306" y="18" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="315" y="0" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="315" y="9" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="315" y="18" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="324" y="0" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="324" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="324" y="18" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="333" y="0" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="333" y="9" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="333" y="18" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="342" y="0" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="342" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="342" y="18" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="351" y="0" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="351" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="351" y="18" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="360" y="0" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="360" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="360" y="18" width="7" height="7" rx="1.5" fill="var(--line)"/>
-<rect x="369" y="0" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="369" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="369" y="18" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="378" y="0" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="378" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="378" y="18" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="387" y="0" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="387" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="387" y="18" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="396" y="0" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="396" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="396" y="18" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="405" y="0" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="405" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="405" y="18" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="414" y="0" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="414" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="414" y="18" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="423" y="0" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="423" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="423" y="18" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="432" y="0" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="432" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="432" y="18" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="441" y="0" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="441" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="441" y="18" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="450" y="0" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="450" y="9" width="7" height="7" rx="1.5" fill="var(--line)"/>
-<rect x="450" y="18" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="459" y="0" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="459" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="459" y="18" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="468" y="0" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="468" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="468" y="18" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="477" y="0" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="477" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="477" y="18" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="486" y="0" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="486" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="486" y="18" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="495" y="0" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="495" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="495" y="18" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="504" y="0" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="504" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="504" y="18" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="513" y="0" width="7" height="7" rx="1.5" fill="var(--line)"/>
-<rect x="513" y="9" width="7" height="7" rx="1.5" fill="var(--line)"/>
-<rect x="513" y="18" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="522" y="0" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="522" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="522" y="18" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="531" y="0" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="531" y="9" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="531" y="18" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="540" y="0" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="540" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="540" y="18" width="7" height="7" rx="1.5" fill="var(--line)"/>
-<rect x="549" y="0" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="549" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="549" y="18" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="558" y="0" width="7" height="7" rx="1.5" fill="var(--ok)"/>
-<rect x="558" y="9" width="7" height="7" rx="1.5" fill="var(--bad)"/>
-<rect x="558" y="18" width="7" height="7" rx="1.5" fill="var(--line)"/>
-</svg>
-    <figcaption><b>Every logged daily run, 15 Nov to 20 Dec.</b> One column is one run. Rows, top to bottom: ran without help, passed the hard checks first time, live on both platforms. Green is yes, orange is no, grey is not known. <a href="sources.html#runs">Source and limits</a></figcaption>
-  </figure>
+<h2>“Every candidate says they use AI.”</h2>
+<p>Fair. Here is one thing I had built for sales work. It reads a CRM and a spreadsheet and drafts the morning pipeline summary. A person checks it and presses send.</p>
+<video controls preload="none" playsinline poster="media/crm_summary.jpg" src="media/mcp_crm_demo.mp4"></video>
+<p class="small">It runs on sample data. No client uses it.</p>
+<p>AI agents write the code. I decide what it should do and check that it works.</p>
 
-  <div class="cta">
-    <div class="cta-box">
-      <p class="cta-label"><strong>For hiring managers</strong><br>Hiring an SDR or BDR who can also use AI well?</p>
-      <div class="cta-row">
-        <a class="btn" href="mailto:career.brody@gmail.com?subject=Your%20portfolio">Email me</a>
-        <a href="https://github.com/yobrody">GitHub</a>
-        <a href="https://www.linkedin.com/in/brody-van-keuren-240887337" rel="noopener">LinkedIn</a>
-        <a href="https://www.youtube.com/@ollieinthistown">Ollie on YouTube</a>
-        <a href="https://www.youtube.com/@DexDoesntLearn">Dex on YouTube</a>
-        <!--CV-ON: <a class="btn alt" href="cv.pdf">CV (PDF)</a> -->
-      </div>
-    </div>
-    <div class="cta-box second">
-      <p class="cta-label"><strong>For small businesses</strong><br>Want AI to take busywork off your team, with you in charge?</p>
-      <div class="cta-row">
-        <a href="mailto:career.brody@gmail.com?subject=Small%20business%20AI%20workflow">Talk about your business</a>
-        <a href="openworks/index.html">How I work with a business</a>
-      </div>
-    </div>
-  </div>
+<h2>“So what’s gone wrong?”</h2>
+<p>I spent about six months building an AI phone receptionist for plumbers. It got <mark>zero paying customers</mark>, and I closed it. I built before I sold, and I never tested one full live call. Next time the selling comes first. <a href="case-ai-receptionist.html">The whole story</a>.</p>
 
-  <p class="how"><strong>How I work</strong>AI agents write the code. I set the goal, design the checks, decide what ships, and report what went wrong as well as what worked.</p>
+<h2>“What would you do in your first week?”</h2>
+<p>I’d listen to your best calls and find out who buys and why, and I’d track my own calls and meetings so we can see what I need to fix.</p>
+<p><a href="sdr.html">My 90-day plan, a cold email and a call opener</a></p>
 
-  <section class="timeline" aria-labelledby="hig">
-    <h2 id="hig">How I got here</h2>
-    <div class="tl"><div class="tl-when">2021-2022</div><p class="tl-what">Cut about 30 game clips and montages by hand in Sony Vegas, timed to music.</p></div>
-    <div class="tl"><div class="tl-when">My job (part-time, now)</div><p class="tl-what">Outbound sales for a company that runs real estate investor conferences: I research and qualify sponsors, run cold calls and cold emails, and keep the pipeline and notes in GoHighLevel.</p></div>
-    <div class="tl"><div class="tl-when">2026</div><p class="tl-what">Started building with AI agents: a fitness app, an AI phone receptionist (it failed), my first games.</p></div>
-    <div class="tl"><div class="tl-when">Nov 2026 to now</div><p class="tl-what">Four daily agents run two video channels. I set the goals and the checks.</p></div>
-  </section>
+<h2>“Who are you, though?”</h2>
+<p>I grew up between Vietnam and the US, and I came to London for university. I like to check something before I say it, and if I don’t know I will tell you. I want to get really good at selling, and I think an SDR job is the best place to learn it.</p>
 
-  <h2 class="sec-h" id="work">Projects</h2>
-  <nav class="filters" aria-label="Filter projects">
-    <button type="button" data-f="all" aria-pressed="true">All</button>
-    <button type="button" data-f="agents" aria-pressed="false">AI agents</button>
-    <button type="button" data-f="media" aria-pressed="false">AI video</button>
-    <button type="button" data-f="evals" aria-pressed="false">Testing AI</button>
-    <button type="button" data-f="business" aria-pressed="false">Products and sales</button>
-    <button type="button" data-f="fun" aria-pressed="false">Games and fun</button>
-  </nav>
+<h2>“Okay. What do you want?”</h2>
+<p class="close">Fifteen minutes. Send me two times and I’ll take one. Or ring me through a role play and see how I handle “not interested”.</p>
+<p class="close"><a href="mailto:career.brody@gmail.com?subject=15%20minutes">career.brody@gmail.com</a></p>
+<p class="small">I can work in the US (citizen) and in the UK (Graduate visa to November 2027).</p>
 
-  <main class="grid">
-
-    <article class="card ok" id="crm" data-tags="agents business">
-      <div class="media"><video src="media/mcp_crm_demo.mp4" poster="media/mcp_crm_poster.jpg" controls preload="metadata" muted playsinline></video></div>
-      <div class="body">
-        <p class="proof"><span class="mark ok"><span aria-hidden="true">✓</span> Works on sample data</span><span class="num"><a class="src" href="sources.html#connectors">24 tests pass</a></span></p>
-        <div class="tags"><span class="tag">AI agents</span><span class="tag">Products and sales</span></div>
-        <h2 class="ct">A CRM assistant for sales: it drafts, a person sends</h2>
-        <p class="what">Lets Claude read a CRM and a spreadsheet and draft a daily pipeline summary. A person reviews and sends. A second connector reads ad results for a weekly report.</p>
-        <dl>
-          <dt>My role</dt><dd>Scoped them as client offers and set the safety rule: read and draft only, a person sends.</dd>
-          <dt>Result</dt><dd>Both work on sample data. <a class="src" href="sources.html#connectors">24 automatic tests (13 and 11) all passed on 21 Dec 2026.</a> The demo video is from 18 Nov, when demo A had 12.</dd>
-        </dl>
-        <p class="limit"><b>Does not prove:</b> that a client will use them. Sample data only, no client yet. Not tested inside Claude Desktop.</p>
-        <div class="links"><a href="media/mcp_ads_demo.mp4">Ad report demo (65 s)</a></div>
-      </div>
-    </article>
-
-    <article class="card pause" data-tags="agents evals">
-      <div class="media"><video src="media/agents_replay.mp4" poster="media/agents_replay_poster.jpg" controls preload="metadata" muted playsinline></video></div>
-      <div class="body">
-        <p class="proof"><span class="mark pause"><span aria-hidden="true">◐</span> Running, not reliable yet</span><span class="num"><a class="src" href="sources.html#runs">2 of 63 runs clean</a></span></p>
-        <div class="tags"><span class="tag">AI agents</span><span class="tag">Testing AI</span></div>
-        <h2 class="ct">Four daily AI agents that run two video channels</h2>
-        <p class="what">Agents research, make, check, schedule and report each day. A second agent checks that the first one finished.</p>
-        <dl>
-          <dt>My role</dt><dd>Designed the workflow and the hard checks. Approve and decide.</dd>
-          <dt>Result</dt><dd>Running since 15 Nov 2026. Hard checks run before a video is scheduled, with a 12-hour window to cancel. Of <a class="src" href="sources.html#runs">63 logged runs</a>, 31 needed no help, 5 passed every hard check first time, and 2 were clean from start to finish. The log shows each failure and its fix.</dd>
-        </dl>
-        <p class="limit"><b>Does not prove:</b> that it is reliable. My own bar for "proven" is two clean runs in a row. It has not reached that. The video is a replay of 15 to 18 Nov drawn from the run logs, not a screen recording: it shows six agents, as it was then.</p>
-        <div class="links"><a href="openworks/index.html">Full case study</a></div>
-      </div>
-    </article>
-
-    <article class="card bad" data-tags="evals">
-      <div class="body">
-        <p class="proof"><span class="mark bad"><span aria-hidden="true">✗</span> Failed my test</span><span class="num"><a class="src" href="case-ai-judge.html#results">0.52 vs 0.26</a></span></p>
-        <div class="tags"><span class="tag">Testing AI</span></div>
-        <h2 class="ct">I tested my own AI judge, and it failed</h2>
-        <p class="what">An AI critic scored each video before posting. I had it score hits and flops from the biggest channels in my niche, blind, and compared the scores with real views.</p>
-        <dl>
-          <dt>My role</dt><dd>Asked the question, set the test, made the call.</dd>
-          <dt>Result</dt><dd>Two runs of the critic on the same video differed by 0.52 points on average (0.65 at the edge), but a hit and a flop differed by only 0.26. On my own Ollie posts, score and views did not move together (rank correlation −0.05 over 12 posts). My earlier Dex check of 8 posts showed +0.38, too few to trust. On 5 Dec I stopped using the score as a gate.</dd>
-        </dl>
-        <p class="limit"><b>Does not prove:</b> that no AI judge can work. Small samples (6 to 12 videos per group), one niche, one critic setup. I re-check every week.</p>
-        <div class="links"><a href="case-ai-judge.html">Full case study</a></div>
-      </div>
-    </article>
-
-    <article class="card bad" data-tags="business agents">
-      <div class="media"><img src="media/lpai_dashboard.png" alt="Operator dashboard of the AI receptionist, showing zero revenue and zero calls" loading="lazy"></div>
-      <div class="media audio"><audio src="media/lpai_voice_demo.mp3" controls preload="none" aria-label="Voice demo of the AI receptionist"></audio></div>
-      <div class="body">
-        <p class="proof"><span class="mark bad"><span aria-hidden="true">✗</span> Closed</span><span class="num"><a class="src" href="sources.html#lpai">0 paying customers</a></span></p>
-        <div class="tags"><span class="tag">Products and sales</span><span class="tag">AI agents</span></div>
-        <h2 class="ct">An AI phone receptionist for plumbers (a startup that did not work)</h2>
-        <p class="what">An AI voice that answers a plumber's missed calls and books the job. Phone system, voice agent, dashboard, an ROI model and a sales plan.</p>
-        <dl>
-          <dt>My role</dt><dd>Founder: product, pricing, sales plan.</dd>
-          <dt>Result</dt><dd>About 6 months from first commit to last, Feb to Aug 2026. It never got a paying customer, and I closed it. Lessons: sell before building, and test the full call end to end first.</dd>
-        </dl>
-        <p class="limit"><b>Does not prove:</b> that the idea is bad. I never tested a full live call, so I do not know. The voice is a demo, not a customer call.</p>
-        <div class="links"><a href="case-ai-receptionist.html">Read the post-mortem</a></div>
-      </div>
-    </article>
-
-    <article class="card ok" data-tags="media">
-      <div class="media tall"><video src="media/dex_e09.mp4" poster="media/dex_e09_poster.jpg" controls preload="none" playsinline></video></div>
-      <div class="body">
-        <p class="proof"><span class="mark ok"><span aria-hidden="true">✓</span> Running</span><span class="num"><a class="src" href="sources.html#dex">72% watched (episode 9)</a></span></p>
-        <div class="tags"><span class="tag">AI video</span></div>
-        <h2 class="ct">Dex Doesn't Learn: a daily 3D comedy show</h2>
-        <p class="what">A recurring cast with several AI voices. A new episode every day.</p>
-        <dl>
-          <dt>My role</dt><dd>Creative direction and approval. Agents write, render and edit.</dd>
-          <dt>Result</dt><dd>35 episodes and <a class="src" href="sources.html#dex">43.2K YouTube views, 108 subscribers</a> in 5 weeks. Episode 9 got 3,115 views, and viewers watched 72% of it on average. A typical episode gets about 1,170.</dd>
-        </dl>
-        <p class="limit"><b>Does not prove:</b> that it will grow. Only 2 of 35 episodes passed 3,000 views. Five weeks of data.</p>
-        <div class="links"><a href="https://www.youtube.com/@DexDoesntLearn">YouTube channel</a></div>
-      </div>
-    </article>
-
-    <article class="card pause" data-tags="media">
-      <div class="media tall"><video src="media/ollie_s12.mp4" poster="media/ollie_s12_cover.jpg" controls preload="none" playsinline></video></div>
-      <div class="body">
-        <p class="proof"><span class="mark pause"><span aria-hidden="true">◐</span> Running</span><span class="num"><a class="src" href="sources.html#ollie">33 public stories</a></span></p>
-        <div class="tags"><span class="tag">AI video</span></div>
-        <h2 class="ct">"In this town...": a daily animated story channel</h2>
-        <p class="what">Blocky 3D stories, made start to finish by a pipeline: script, 3D render in Blender, AI narrator, captions, sound levels.</p>
-        <dl>
-          <dt>My role</dt><dd>Picked the format and the look. Rejected early versions until the quality was right.</dd>
-          <dt>Result</dt><dd>A story most days since 13 Nov 2026: <a class="src" href="sources.html#ollie">33 public stories, 40.2K views, 99 subscribers</a>. Best: 2,783 views. Typical: about 1,180. 3 of 33 public stories got under 100 views.</dd>
-        </dl>
-        <p class="limit"><b>Does not prove:</b> that viewers come back. The best story is from week one and nothing has beaten it. Fan-made, Roblox-style content.</p>
-        <div class="links"><a href="media/ollie_before_after.mp4">Before and after: how the look improved</a><a href="media/ollie_s03.mp4">Most-viewed story (the ragdoll one)</a><a href="https://www.youtube.com/@ollieinthistown">YouTube channel</a></div>
-      </div>
-    </article>
-
-    <article class="card bad" data-tags="business evals">
-      <div class="body">
-        <p class="proof"><span class="mark bad"><span aria-hidden="true">✗</span> Stopped on purpose</span><span class="num"><a class="src" href="sources.html#shop">Stopped before any spend</a></span></p>
-        <div class="tags"><span class="tag">Products and sales</span><span class="tag">Testing AI</span></div>
-        <h2 class="ct">Research that stopped a bad idea</h2>
-        <p class="what">The idea: an AI host that sells products live on TikTok. Before building, agents read the platform rules and measured the market.</p>
-        <dl>
-          <dt>My role</dt><dd>Set the question and the stop rule.</dd>
-          <dt>Result</dt><dd>TikTok does not allow AI hosts in LIVE shopping, so the AI-host idea stopped before any money went in. A new plan with real footage is only a plan so far.</dd>
-        </dl>
-        <p class="limit"><b>Does not prove:</b> that TikTok Shop cannot work. The rule text is from TikTok's page of 6 Nov 2026 and I did not re-read it live.</p>
-      </div>
-    </article>
-
-    <article class="card pause" data-tags="evals business">
-      <div class="body">
-        <p class="proof"><span class="mark pause"><span aria-hidden="true">◐</span> Paused</span><span class="num"><a class="src" href="sources.html#health">444 changes</a></span></p>
-        <div class="tags"><span class="tag">Testing AI</span><span class="tag">Products and sales</span></div>
-        <h2 class="ct">Health Hub: a food and fitness app</h2>
-        <p class="what">From what is in your fridge to a meal plan to a shopping cart, plus AI food-photo logging and gym tracking.</p>
-        <dl>
-          <dt>My role</dt><dd>Product owner. Ordered an honesty audit and a security audit of my own app.</dd>
-          <dt>Result</dt><dd><a class="src" href="sources.html#health">444 changes</a> from Mar to Sep 2026; a web version is online. The honesty audit found that "fully automatic reorder" was not possible, so I changed the claim instead of shipping it.</dd>
-        </dl>
-        <p class="limit"><b>Does not prove:</b> that people want it. I paused it in Nov 2026 and have no user numbers.</p>
-        <div class="links"><a href="https://yobrody.github.io/health-hub/">Open the web app</a></div>
-      </div>
-    </article>
-
-    <article class="card pause" data-tags="fun agents">
-      <div class="media"><img src="media/ragdoll_hero.jpg" alt="A row of cannons in a snowy Roblox game" loading="lazy"></div>
-      <div class="body">
-        <p class="proof"><span class="mark pause"><span aria-hidden="true">◐</span> In progress</span><span class="num"><a class="src" href="sources.html#roblox">0 visits so far</a></span></p>
-        <div class="tags"><span class="tag">Games and fun</span><span class="tag">AI agents</span></div>
-        <h2 class="ct">A small Roblox game factory</h2>
-        <p class="what">A repeatable route: study the top 2 games in a genre, build, then automatic checks (self-test, a bot that plays, a critic) before release.</p>
-        <dl>
-          <dt>My role</dt><dd>Set the quality bar and the rules. Pick the ideas.</dd>
-          <dt>Result</dt><dd>Three games built. <a class="src" href="sources.html#roblox">All three have 0 visits</a> on Roblox on 21 Dec. The third passed 25 of 25 self-tests. My wave check on 10 Dec said do not build a new game now, so I improve the live ones.</dd>
-        </dl>
-        <p class="limit"><b>Does not prove:</b> that the factory makes games people play. No game has players yet.</p>
-        <div class="links"><a href="media/dig_clip.mp4">Dig &amp; Steal clip</a><a href="https://www.roblox.com/games/119678019382499">Play on Roblox</a></div>
-      </div>
-    </article>
-
-    <article class="card ok" data-tags="fun media">
-      <div class="media"><img src="media/room_golden.jpg" alt="A 3D model of a bedroom in golden evening light" loading="lazy"></div>
-      <div class="body">
-        <p class="proof"><span class="mark ok"><span aria-hidden="true">✓</span> Done</span><span class="num"><a class="src" href="sources.html#room">9 moods</a></span></p>
-        <div class="tags"><span class="tag">Games and fun</span><span class="tag">AI video</span></div>
-        <h2 class="ct">My room as a TV screensaver</h2>
-        <p class="what">A walk-through phone video of my room, turned into a 3D model and rendered as day, night and rain scenes for a TV.</p>
-        <dl>
-          <dt>My role</dt><dd>Idea and direction.</dd>
-          <dt>Result</dt><dd>Nine moods of the room rendered as screensaver videos.</dd>
-        </dl>
-        <div class="links"><a href="media/room_night.jpg">Night version</a></div>
-      </div>
-    </article>
-
-    <article class="card ok" data-tags="fun">
-      <div class="media"><video src="media/video_editing_2021.mp4" poster="media/video_editing_2021_poster.jpg" controls preload="none" playsinline></video></div>
-      <div class="body">
-        <p class="proof"><span class="mark ok"><span aria-hidden="true">✓</span> Done</span><span class="num"><a class="src" href="sources.html#edit">About 30 edits, 2021-22</a></span></p>
-        <div class="tags"><span class="tag">Games and fun</span><span class="tag">Video editing</span></div>
-        <h2 class="ct">Video editing since 2021</h2>
-        <p class="what">Game montages I cut by hand in Sony Vegas, timed to music, with Twixtor slow motion. Years before AI tools.</p>
-        <dl>
-          <dt>My role</dt><dd>All of it: I recorded my own play, then cut and timed every edit myself.</dd>
-          <dt>Result</dt><dd>About 30 clips and edits between May 2021 and Aug 2022. This is 20 seconds from my Aug 2021 montage.</dd>
-        </dl>
-        <p class="limit"><b>Does not prove:</b> skill with today's tools. Game footage: Fortnite, by Epic Games.</p>
-      </div>
-    </article>
-
-  </main>
-
-  <p class="more"><a href="sdr.html">For sales teams: how I would work as your SDR &rarr;</a><br><a href="archive.html">See the archive: every other project, one line each &rarr;</a></p>
-
-  <footer>
-    <p class="foot-contact"><a href="mailto:career.brody@gmail.com">career.brody@gmail.com</a>
-      <a href="https://github.com/yobrody">GitHub</a>
-      <a href="https://www.linkedin.com/in/brody-van-keuren-240887337" rel="noopener">LinkedIn</a>
-      <a href="https://www.youtube.com/@ollieinthistown">Ollie on YouTube</a>
-      <a href="https://www.youtube.com/@DexDoesntLearn">Dex on YouTube</a>
-      <!--CV-ON: <a href="cv.pdf">CV (PDF)</a> -->
-    </p>
-    All numbers are from my own logs and public YouTube and Roblox pages, read on 21 Dec 2026. Some rows are older: each row on the sources page has its own date. Small numbers are shown as they are. Every number links to where I read it: <a href="sources.html">numbers and sources</a>.
-  </footer>
-</div>
-<script>
-const btns=[...document.querySelectorAll('.filters button')];
-const cards=[...document.querySelectorAll('.card')];
-btns.forEach(b=>b.addEventListener('click',()=>{
-  btns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
-  const f=b.dataset.f;
-  cards.forEach(c=>{c.hidden=!(f==='all'||c.dataset.tags.split(' ').includes(f));});
-}));
-</script>
+</main>
+<footer><a href="sources.html">Where the numbers come from</a> &nbsp; <a href="archive.html">Everything else I’ve made</a> &nbsp; <a href="https://github.com/yobrody">GitHub</a></footer>
 </body>
 </html>
