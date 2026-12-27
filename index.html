@@ -4,94 +4,309 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brody Van Keuren, SDR</title>
-<meta name="description" content="I make cold calls now. I want to make yours. SDR or BDR, AI startups, London or remote.">
+<meta name="description" content="Brody Van Keuren baked about 2,500 bagels a day and cold called investors the same summer. He wants a full-time SDR or BDR job at an AI startup, in London or remote.">
 <meta property="og:title" content="Brody Van Keuren, SDR">
+<meta property="og:description" content="Last summer I cold called investors and baked 2,500 bagels a day. Now I want one full-time job: SDR or BDR at an AI startup.">
 <meta property="og:image" content="https://yobrody.github.io/portfolio/og-image.png">
+<link rel="canonical" href="https://yobrody.github.io/portfolio/">
 <style>
-@font-face{font-family:S;src:url(media/schibsted.ttf) format("truetype");font-weight:400 800;font-display:swap}
-*{box-sizing:border-box}
-body{margin:0;background:#fff;color:#111;font:19px/1.55 S,system-ui,sans-serif}
-main,header,footer{max-width:680px;margin:0 auto;padding:0 22px}
-header{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:24px;font-size:16px}
-a{color:inherit;text-decoration-thickness:2px;text-decoration-color:#ffc400;text-underline-offset:4px}
-a:hover{background:#ffc400}
-h1{font-size:clamp(38px,7.4vw,62px);line-height:1.04;letter-spacing:-.025em;font-weight:800;margin:72px 0 26px}
-h2{font-size:clamp(25px,4.4vw,32px);line-height:1.15;letter-spacing:-.015em;font-weight:800;margin:96px 0 18px}
-mark{background:linear-gradient(transparent 62%,#ffc400 62%,#ffc400 92%,transparent 92%);color:inherit}
-.lead{font-size:23px;line-height:1.45}
-dl{margin:28px 0 0}
-dt{font-weight:800;margin-top:28px}
-dd{margin:4px 0 0}
-.when{font-weight:400;color:#666}
-video{width:100%;display:block;margin:28px 0 8px;background:#111}
-.small{font-size:15px;color:#666}
-.close{font-size:25px;line-height:1.4}
-footer{margin-top:96px;padding-bottom:48px;font-size:15px;color:#666}
-.quick{border-top:3px solid #111;border-bottom:3px solid #111;padding:16px 0;margin-top:44px}
-.quick p{margin:6px 0}
-details{border-top:1px solid #ddd}
-details:last-of-type{border-bottom:1px solid #ddd}
-summary{cursor:pointer;font-weight:800;padding:16px 34px 16px 0;list-style:none;position:relative}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:28px}
-details[open] summary::after{content:"\2212"}
-summary:hover{background:#fff1bf}
-details p{margin:0 0 18px}
-.me{width:132px;height:132px;border-radius:50%;object-fit:cover;display:block;margin:44px 0 -40px}
-audio{width:100%;margin-top:18px}
+@font-face{font-family:Bagel;src:url(media/bagel.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Fig;src:url(media/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:light dark;--pink:light-dark(#ffc4d3,#3a0d1d);--ink:light-dark(#3b0a18,#ffe3ea);--paper:light-dark(#fff,#24060f);--soft:light-dark(#7a4350,#d9a5b3);--line:light-dark(#3b0a1833,#ffe3ea33);--call:light-dark(#d3123f,#ff7f9c);--ban:light-dark(#3b0a18,#ffd3de);--bantext:light-dark(#ffe3ea,#24060f);--bansoft:light-dark(#e5a9b8,#7a4350);--end:light-dark(#3b0a18,#16040a)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--pink);color:var(--ink);font:19px/1.52 Fig,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1200px;margin:0 auto;padding-left:28px;padding-right:28px}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:2px}
+h1,h2,h3,p,dl,dd{margin:0}
+:focus-visible{outline:3px solid var(--call);outline-offset:4px}
+h1,.obj h3,.quip{font-family:Bagel,"Arial Rounded MT Bold",system-ui,sans-serif;font-weight:400;text-wrap:balance}
+h2{font-weight:800;letter-spacing:-.025em;text-wrap:balance;font-size:clamp(32px,3.9vw,50px);line-height:1.05}
+.big{font-size:clamp(20px,2vw,25px);line-height:1.42}
+.note{color:var(--soft);font-size:17px}
+.stack>*+*{margin-top:18px}
+
+/* first screen */
+.top{position:relative;overflow-x:clip}
+header{display:flex;gap:10px 30px;flex-wrap:wrap;padding-top:22px;position:relative;z-index:2}
+header nav{display:flex;gap:22px}
+.hero{position:relative;z-index:2;padding-top:54px;padding-bottom:64px;min-height:600px}
+.hero>*{max-width:710px}
+h1{font-size:clamp(42px,5.6vw,72px);line-height:1.02}
+.lead{font-size:clamp(20px,1.9vw,24px);line-height:1.4;margin-top:24px;max-width:27em}
+.go{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:28px}
+.btn{background:var(--ink);color:var(--pink);font-weight:700;text-decoration:none;border-radius:999px;padding:16px 26px}
+.btn:hover{background:var(--call);color:light-dark(#fff,#24060f)}
+.huge{position:absolute;width:560px;height:560px;right:max(-96px,calc(50% - 700px));top:66px;z-index:1}
+
+/* the cold call: two buttons under the lead, then the call, then my notes */
+.ring{display:flex;align-items:center;gap:20px;margin-top:30px}
+.pick{display:flex;gap:16px;flex:none}
+.pick button{all:unset;cursor:pointer;text-align:center;font-size:15px;font-weight:650;border-radius:14px}
+.pick button:focus-visible{outline:3px solid var(--call);outline-offset:4px}
+.pick svg{display:block;width:66px;height:66px;padding:18px;border-radius:50%;margin:0 auto 4px;fill:#fff;box-sizing:border-box}
+.no svg{background:#d92d24;rotate:135deg}.yes svg{background:#0f8a43}
+.ring p{line-height:1.3}.ring b{display:block;font-size:21px}
+.ringing .yes svg{animation:buzz 2.4s ease-in-out 1s 12}
+@keyframes buzz{0%,40%,100%{rotate:0deg}6%,18%,30%{rotate:-14deg}12%,24%,36%{rotate:14deg}}
+.call{position:absolute;z-index:5;top:50%;translate:0 -50%;right:28px;width:410px;max-width:none!important;background:var(--ban);color:var(--bantext);border-radius:16px;font-size:17px;line-height:1.4}
+.call[data-s=ring]{display:none}
+.call :focus-visible{outline-color:#ffb300}
+.c-top{display:flex;align-items:center;gap:14px;padding:14px 16px 12px 14px}
+.ava{flex:none;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle,#0000 0 21%,#a55d1c 23%,#d9964c 46%,#b9692a 66%,#8a4818 70%,#0000 71%);background-size:cover;background-position:center}
+.c-top p{flex:1;line-height:1.25}
+.c-top b{display:block;font-size:18px;white-space:nowrap}
+.c-top span{color:var(--bansoft);font-size:16px;font-variant-numeric:tabular-nums}
+.c-top .pick button{font-size:13px}.c-top .pick svg{width:46px;height:46px;padding:12px;margin-bottom:2px}
+.c-top .pick button:focus-visible{outline-color:#ffb300}
+.c-notes{display:none}
+.call[data-s=notes] .c-top,.call[data-s=notes] .c-live{display:none}
+.call[data-s=notes] .c-notes{display:block}
+.log{height:290px;overflow-y:auto;padding:6px 18px 10px;display:flex;flex-direction:column;gap:12px;border-top:1px solid #ffffff2b}
+.log p{max-width:92%}
+.log p:first-child{margin-top:12px}
+.log .you{align-self:flex-end;background:var(--bantext);color:var(--ban);border-radius:16px 16px 4px 16px;padding:7px 14px}
+.log audio{width:100%;flex:none}
+.say{padding:10px 14px 6px;display:flex;flex-wrap:wrap;gap:8px;min-height:58px}
+.say button{font:600 16px/1.2 Fig,system-ui,sans-serif;color:var(--bantext);background:none;border:1.5px solid var(--bansoft);border-radius:12px;padding:11px 14px;cursor:pointer;min-height:44px}
+.say button:hover,.say .main{background:var(--bantext);color:var(--ban);border-color:var(--bantext)}
+.script{font-size:14px;color:var(--bansoft);padding:4px 18px 14px}
+.call[data-s=notes]{background:var(--paper);color:var(--ink);outline:2px solid var(--ink)}
+.c-notes{padding:22px 22px 18px}
+.c-notes h2{font-size:26px;letter-spacing:-.02em}.c-notes h2:focus{outline:0}
+.c-notes h2+p{font-size:16px;color:var(--soft);margin-top:4px}
+.c-notes dl{margin:14px 0 18px;font-size:16px}
+.c-notes dt{color:var(--soft);font-size:15px;margin-top:9px}
+.c-notes dd{font-weight:650}
+.c-notes .btn{display:block;text-align:center;padding:13px}
+.c-notes div{display:flex;justify-content:space-between;margin-top:10px}
+.c-notes button{all:unset;cursor:pointer;padding:8px 2px;text-decoration:underline;text-underline-offset:4px;font-size:16px}
+.c-notes button:focus-visible{outline:3px solid var(--call)}
+.oncall .ring .pick{opacity:.3;pointer-events:none}
+
+/* the page */
+.sheet{background:var(--paper)}
+main section{padding:76px 0}
+.rows{margin-top:36px}
+.rows>div{display:grid;grid-template-columns:4fr 6fr 170px;gap:4px 44px;padding:18px 0;border-top:1.5px solid var(--line)}
+.rows dt{font-weight:700}.rows .when{color:var(--soft);font-size:17px;text-align:right}
+.rows .now{border:0;background:var(--ink);color:var(--paper);padding:30px 28px;margin:0 -28px 6px}
+.rows .now dt{font-size:25px;line-height:1.15;letter-spacing:-.015em;font-weight:800}.rows .now dd{font-size:20px;line-height:1.45}.rows .now .when{color:inherit;font-size:17px}
+.rows .now+div{border-top:0}
+.extra{margin-top:26px;max-width:43em}
+.extra blockquote{margin:0;font-size:22px;line-height:1.4}
+.wide{max-width:43em;margin-top:22px}
+.intro{margin-top:80px}
+.intro p{margin-top:14px;max-width:34em}
+.obj{display:grid;grid-template-columns:5fr 7fr;gap:18px 64px;align-items:start;padding:44px 0 0;margin-top:44px;border-top:1.5px solid var(--line)}
+.intro+.obj{margin-top:44px}
+.obj h3{font-size:clamp(31px,3.7vw,48px);line-height:1.04}
+.day{padding:72px 0 76px}
+.day .obj{border:0;margin:0;padding:0}
+canvas{display:block;width:100%;margin-top:44px}
+.ends{display:flex;justify-content:space-between;gap:8px 30px;flex-wrap:wrap;font-size:17px;margin-top:10px}
+.quip{font-size:clamp(26px,3vw,38px);line-height:1.15;margin-top:34px}
+.vid{position:relative;margin-top:26px;max-width:540px}
+.vid button{position:absolute;right:16px;bottom:16px;font:700 16px/1 Fig,sans-serif;border:0;border-radius:999px;padding:15px 18px;min-height:46px;cursor:pointer;background:#3b0a18;color:#ffc4d3}.vid button[hidden]{display:none}
+video{width:100%;height:auto;display:block;background:#fcfcfc;outline:1.5px solid var(--line)}
+.mail{background:light-dark(#fff7f0,#3a0d1d);padding:26px 30px 28px;outline:1.5px solid var(--line)}
+.mail p+p{margin-top:13px}
+.mail .hd{color:var(--soft);font-size:17px;border-bottom:1.5px solid var(--line);padding-bottom:12px;margin-bottom:18px}
+.mail .hd b{color:var(--ink)}
+.ring2{margin-top:34px}
+.ring2 b,.ring2 .note{display:block;margin-bottom:8px}.ring2 .note{margin-top:12px}
+.ring2 q{font-size:22px;line-height:1.42;quotes:"“" "”"}
+.clip{margin-top:16px}.clip audio,.clip video{width:100%;display:block}
+.end{background:var(--end);color:#ffe3ea;padding:80px 0 44px}
+.end .obj{border:0;margin:0;padding:0}
+.end .obj h3{color:#ffc4d3}
+.which{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:16px;font-size:18px}.which span{flex-basis:100%;color:#e5a9b8;font-size:17px}
+.ask{margin-top:80px;max-width:38em}.ask h2{margin-bottom:16px}
+.addr{display:inline-block;font-weight:800;letter-spacing:-.035em;font-size:clamp(25px,5.4vw,66px);line-height:1.1;margin:26px 0 22px;text-decoration-thickness:4px;text-underline-offset:8px}
+.end :focus-visible{outline-color:#ffb300}
+.foot{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:64px;font-size:16px}
+
+@media(min-width:1081px){.top{min-height:min(100vh,900px);display:flex;flex-direction:column}.top>.w{width:100%}.hero{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0;padding-top:20px;padding-bottom:60px}.hero>*{max-width:min(710px,calc(100% - 440px))}.huge{top:50%;translate:0 -43%}}
+@media(max-width:1080px){.call{position:static;translate:none;width:auto;max-width:460px!important;margin:26px 0 0}.oncall .ring{display:none}.huge{width:520px;height:520px;right:-270px;top:210px}.hero>*{max-width:min(600px,64vw)}}
+@media(max-width:760px){.w{padding-left:18px;padding-right:18px}.call{max-width:none!important;margin-top:22px}.ring{gap:16px;margin-top:22px}.pick{gap:14px}.pick svg{width:60px;height:60px;padding:16px}.ring b{font-size:19px}.rows .now{padding:22px 18px;margin:0 -18px 6px}.rows .now dt{font-size:21px}.rows .now dd{font-size:18px}.rows>div{padding:14px 0}.ring2 q{font-size:20px}.ring2{margin-top:26px}.hero>*{max-width:none}.hero{padding-top:22px;padding-bottom:236px;min-height:0}.huge{width:330px;height:330px;right:-58px;top:auto;bottom:-98px}.top{overflow:clip}h1{font-size:clamp(35px,10.2vw,52px)}.lead{margin-top:18px}.go{margin-top:22px}header{padding-top:16px}header nav{gap:16px}
+ main section{padding:52px 0}.rows>div{grid-template-columns:1fr}.rows .when{text-align:left}.obj{grid-template-columns:1fr;gap:14px;padding-top:34px;margin-top:34px}.intro{margin-top:56px}.day{padding:50px 0 52px}canvas{margin-top:28px}.mail{padding:20px 18px 22px}.end{padding:56px 0 36px}.ask{margin-top:56px}.log{height:250px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Brody Van Keuren","url":"https://yobrody.github.io/portfolio/","description":"I cold call and email investors part-time right now, and I want a full-time SDR or BDR job at an AI startup, in London or remote.","seeks":{"@type":"Demand","name":"Full-time SDR or BDR job at an AI startup, in London or remote"},"sameAs":["https://www.linkedin.com/in/brody-van-keuren-240887337","https://github.com/yobrody"]}</script>
 </head>
 <body>
-<header><b>Brody Van Keuren</b><span><a href="mailto:career.brody@gmail.com">Email</a> &nbsp; <a href="https://www.linkedin.com/in/brody-van-keuren-240887337">LinkedIn</a></span></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ph" viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></symbol></svg>
+<div class="top">
+<svg class="huge" id="huge" viewBox="0 0 640 640" aria-hidden="true"></svg>
+
+<header class="w"><b>Brody Van Keuren</b><nav><a href="mailto:career.brody@gmail.com">Email</a><a href="https://www.linkedin.com/in/brody-van-keuren-240887337">LinkedIn</a></nav></header>
+<div class="w hero ringing" id="hero">
+<h1>Last summer I cold called investors and baked 2,500 bagels a day.</h1>
+<p class="lead">I’m Brody. I still make the calls, part-time, and I want to make them full-time as an SDR or BDR at an AI startup, in London or remote.</p>
+<div class="ring" id="ring" hidden>
+ <div class="pick">
+  <button class="no" id="no"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ph"/></svg>Decline</button>
+  <button class="yes" id="yes"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ph"/></svg>Answer</button>
+ </div>
+ <p><b id="rl">Incoming cold call</b><span id="rs">It takes a minute, and you can say no.</span></p>
+</div>
+<div class="call" id="call" data-s="ring" role="region" aria-label="A cold call from Brody">
+ <div class="c-top">
+  <span class="ava" id="ava" aria-hidden="true"></span>
+  <p><b>Brody Van Keuren</b><span id="stat"></span></p>
+  <div class="pick"><button class="no" id="hang"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ph"/></svg>Hang up</button></div>
+ </div>
+ <div class="c-live">
+  <div class="log" id="log" role="log" aria-live="polite" tabindex="0" aria-label="What we said"></div>
+  <div class="say" id="say"></div>
+  <p class="script">Every line here is scripted. It isn’t a chatbot.</p>
+ </div>
+ <div class="c-notes">
+  <h2 id="nh" tabindex="-1">My notes on you</h2><p>I’d write up every call like this.</p>
+  <dl><dt>Outcome</dt><dd id="n1"></dd><dt>Length</dt><dd id="n2"></dd><dt>You raised</dt><dd id="n3"></dd><dt>Next step</dt><dd id="n4"></dd></dl>
+  <a class="btn" id="mail" href="mailto:career.brody@gmail.com?subject=15%20minutes">Send me two times</a>
+  <div><button id="again">Ring me again</button><button id="shut">Close</button></div>
+ </div>
+</div>
+<p class="go"><a class="btn" href="mailto:career.brody@gmail.com?subject=15%20minutes">Send me two time slots</a><a href="#email">Read my cold email</a></p>
+</div>
+</div>
+
 <main>
-
-<!--PHOTO <img class="me" src="media/me.jpg" alt="Brody Van Keuren"> PHOTO-->
-<h1>Hi, it’s Brody. I know I’m calling <mark>out of the blue.</mark></h1>
-<p class="lead">I cold call and email investors part-time right now, and I want a full-time SDR or BDR job at an AI startup, in London or remote.</p>
-<!--CALL <p><b>Hear me open a call</b></p><audio controls preload="none" src="media/opener.mp3"></audio> CALL-->
-
-<h2>“What would stop me hiring you?”</h2>
-<p>Pick the one you’re thinking.</p>
-<details><summary>“I’m busy.”</summary><p>That’s fair, so I will be quick. I make cold calls now and I want to make yours. Can I send you two times for a fifteen minute call, and you pick one or neither?</p></details>
-<details><summary>“You haven’t sold software.”</summary><p>No, I haven’t. I sell to investors and sponsors, and before that I sold on a shop floor. I would need to learn your product and your buyer, so test me on it after my first week.</p></details>
-<details><summary>“What are your numbers?”</summary><p>I don’t have quota numbers I can show you. What you can check is how I open a call, how I write an email and how I take feedback, and a role play would show you all three.</p></details>
-<details><summary>“AI does SDR work now.”</summary><p>It can do the research and the first draft, and I’d use it for that. Someone still has to ring a stranger and listen to what they say, and I want to be that person.</p></details>
-<details><summary>“Send me an email.”</summary><p>Sure. It will be short. <a href="sdr.html">Here is how I write one</a>, with a made-up company.</p></details>
-
-<h2>“Have you done outbound?”</h2>
-<p>Yes. Cold calls and cold emails since December 2025, and shop floor selling before that.</p>
-<dl>
-<dt>Partnerships and sponsorship, investor conferences <span class="when">London, Dec 2025 to now, part-time</span></dt>
-<dd>I cold call and email family offices, investment advisers and private investors. I research each sponsor before I get in touch, keep the pipeline in GoHighLevel, and write up every meeting.</dd>
-<dt>Bookseller, Barnes &amp; Noble <span class="when">Aug 2021 to Feb 2022</span></dt>
-<dd>I recommended books and signed people up for memberships. They named me Bookseller of the Month.</dd>
-<dt>Also: head baker, a London bagel shop <span class="when">Mar to Aug 2026</span></dt>
-<dd>I had the early shift from 4:30am and made about 2,500 bagels a day. I was the flagship shop’s only full-time baker, and I covered the till and front of house too.</dd>
-<dt>BSc Management with Marketing, 2:1 <span class="when">Royal Holloway, 2022 to 2025</span></dt>
+<section class="sheet"><div class="w">
+<h2>I already make the calls.</h2>
+<dl class="rows">
+<div class="now"><dt>Partnerships and sponsorship, for a company that runs investor conferences</dt><dd>I cold call and email family offices, investment advisers and private investors about the conferences, and sponsors about backing them. I research each sponsor before I ring. The pipeline lives in GoHighLevel, and I write up every meeting.<span id="week"></span></dd><dd class="when">Dec 2025 to now, <span style="white-space:nowrap">part-time</span></dd></div>
+<div><dt>Head baker, a London bagel shop</dt><dd>I was the flagship’s only full-time baker, and I covered the till.</dd><dd class="when">Mar to Aug 2026</dd></div>
+<div><dt>Bookseller, Barnes &amp; Noble</dt><dd>I signed people up for memberships and was named Bookseller of the Month.</dd><dd class="when">Aug 2021 to Feb 2022</dd></div>
+<div><dt>BSc Management with Marketing, 2:1</dt><dd>Royal Holloway, University of London</dd><dd class="when">2022 to 2025</dd></div>
 </dl>
+<div class="extra" id="quote" hidden></div>
 
-<h2>“Every candidate says they use AI.”</h2>
-<p>Fair. Here is one thing I had built for sales work. It reads a CRM and a spreadsheet and drafts the morning pipeline summary. A person checks it and presses send.</p>
-<video controls preload="none" playsinline poster="media/crm_summary.jpg" src="media/mcp_crm_demo.mp4"></video>
-<p class="small">It runs on sample data. No client uses it.</p>
-<p>AI agents write the code. I decide what it should do and check that it works.</p>
+<div class="intro"><h2>Now tell me no.</h2><p class="big">These are the things I’d expect you to say or ask on a first call, and what I’d say back.</p></div>
 
-<h2>“So what’s gone wrong?”</h2>
-<p>I spent about six months building an AI phone receptionist for plumbers. It got <mark>zero paying customers</mark>, and I closed it. I built before I sold, and I never tested one full live call. Next time the selling comes first. <a href="case-ai-receptionist.html">The whole story</a>.</p>
+<div class="obj" id="email"><div class="stack"><h3>“Just send me an email.”</h3>
+<p>Everyone says it, so here is the one I’d send. Would you reply to it?</p></div>
+<div>
+<div class="mail"><p class="hd">To <b>Priya, Head of Sales at Harlow and Reeve</b><br>Subject <b>Viewing notes</b></p>
+<p>Hi Priya,</p>
+<p>When Harlow and Reeve opened the second branch in March, did viewing notes get slower to reach the CRM? Late notes mean late follow-ups.</p>
+<p>With Tally, a negotiator talks for 30 seconds after a viewing and the note is written. A person checks it first.</p>
+<p>Worth 15 minutes next week?</p>
+<p>Brody</p></div>
+<div class="ring2"><b>The next day I’d ring her:</b><q>Hi Priya, it’s Brody from Tally. I know I’m calling out of the blue. Can I take 20 seconds to say why?</q><span class="note">If she says yes:</span><q>Does someone chase your negotiators for viewing notes today, or does it just not get done? We help estate agencies get those notes into the CRM without typing.</q><div class="clip" id="clip" hidden></div></div>
+<p class="note" style="margin-top:22px">Tally is a made-up voice note tool for estate agents, and Priya is made up too. Nobody received this. <a href="sdr.html">The rest of the sequence and my first 90 days</a></p>
+</div></div>
 
-<h2>“What would you do in your first week?”</h2>
-<p>I’d listen to your best calls and find out who buys and why, and I’d track my own calls and meetings so we can see what I need to fix.</p>
-<p><a href="sdr.html">My 90-day plan, a cold email and a call opener</a></p>
+<div class="obj"><h3>“You haven’t sold software.”</h3>
+<p class="big">No, I haven’t. I sell to investors and sponsors, and before that I sold memberships on a shop floor. I’d need to learn your product and your buyer, so test me on it after my first week.</p></div>
 
-<h2>“Who are you, though?”</h2>
-<p>I grew up between Vietnam and the US, and I came to London for university. I like to check something before I say it, and if I don’t know I will tell you. I want to get really good at selling, and I think an SDR job is the best place to learn it.</p>
+<div class="obj" id="nums" hidden><h3>“What are your numbers?”</h3>
+<p class="big"><span id="act"></span> I don’t have quota numbers I can show you, so judge how I open, how I write and how I take feedback.</p></div>
 
-<h2>“Okay. What do you want?”</h2>
-<p class="close">Fifteen minutes. Send me two times and I’ll take one. Or ring me through a role play and see how I handle “not interested”.</p>
-<p class="close"><a href="mailto:career.brody@gmail.com?subject=15%20minutes">career.brody@gmail.com</a></p>
-<p class="small">I can work in the US (citizen) and in the UK (Graduate visa to November 2027).</p>
+<div class="obj"><h3>“Tell me about a time you failed.”</h3>
+<div class="stack"><p class="big">I built an AI phone receptionist for plumbers and sold it to nobody. It took about six months and got zero paying customers, because I built before I sold and never tested one full live call. Next time the selling comes first.</p>
+<p><a href="case-ai-receptionist.html">What I got wrong</a></p></div></div>
+</div></section>
 
+<section class="day"><div class="w">
+<div class="obj"><h3>“Would you stick at it?”</h3>
+<p class="big">Last summer I started at 4:30am, baked about 2,500 bagels a day, and still made my cold calls.</p></div>
+<canvas id="field" role="img" aria-label="2,500 small bagels drawn in rows, one for each bagel baked in a day"></canvas>
+<p class="ends"><span>Bagel 1, at 4:30am</span><span>Bagel 2,500, about. One ring each.</span></p>
+<p class="quip">The calls are harder. No bagel ever hung up on me.</p>
+</div></section>
+
+<section class="sheet"><div class="w">
+<div class="obj" style="border:0;margin:0;padding:0"><h3>“AI does SDR work now.”</h3>
+<div class="stack"><p class="big">It can do the research and the first draft, and I’d use it for that. Someone still has to ring a stranger and listen to what they say, and I want to be that person.</p>
+<p>Here is the admin I’d hand over: a demo that reads a CRM and drafts the morning pipeline summary for a person to check. AI agents wrote the code to my brief, and it runs on sample data.</p>
+<div class="vid"><video controls muted preload="none" playsinline width="1080" height="864" poster="media/crm_summary.jpg" src="media/mcp_crm_demo.mp4" aria-label="48 second demo of the pipeline summary"></video><button type="button" hidden>Play, 48 seconds</button></div></div></div>
+</div></section>
 </main>
-<footer><a href="sources.html">Where the numbers come from</a> &nbsp; <a href="archive.html">Everything else I’ve made</a> &nbsp; <a href="https://github.com/yobrody">GitHub</a></footer>
+
+<section class="end"><div class="w">
+<div class="obj"><h3>“Not interested.”</h3>
+<div><p class="big">Okay. One question and I’ll go. Is it the role, the timing or me?</p>
+<p class="which"><span>Pick one and it opens an email to me:</span><a href="mailto:career.brody@gmail.com?subject=Not%20hiring%20SDRs">We’re not hiring SDRs</a><a href="mailto:career.brody@gmail.com?subject=Bad%20timing">The timing</a><a href="mailto:career.brody@gmail.com?subject=It%27s%20you">You, honestly</a></p></div></div>
+<div class="ask">
+<h2>Fifteen minutes. You pick the time.</h2>
+<p class="big">Send me two times and I’ll take one. Or set up a role play and give me your worst objection.</p>
+<a class="addr" href="mailto:career.brody@gmail.com?subject=15%20minutes">career.brody@gmail.com</a>
+<p>I grew up between Vietnam and the US and came to London for university. I can work in the US (citizen) and in the UK (Graduate visa to November 2027).</p>
+</div>
+<div class="foot"><a href="https://www.linkedin.com/in/brody-van-keuren-240887337">LinkedIn</a><a href="archive.html">Other projects</a><a href="sources.html">Where the numbers come from</a></div>
+</div></section>
+
+<script>
+{
+// SLOTS. Put the file in media/ and write its name here. Empty = the page looks finished without it.
+const PHOTO = '';  // e.g. 'me.jpg'      square, 800 x 800 or larger, face in the middle: Brody looks out through the hole in the bagel, and it is the caller picture
+const CLIP  = '';  // e.g. 'opener.mp3'  30-45 s, Brody opens a cold call: plays when the visitor answers, and sits under the call opener
+const WEEK  = '';  // e.g. 'About 120 calls and 80 emails a week.'   his real activity, only if the employer allows it
+const QUOTE = {words:'', who:''};  // e.g. {words:'He rang back every time.', who:'Name, job title'}   only with that person's OK
+
+const $=i=>document.getElementById(i), rnd=(s=>()=>(s=s*16807%2147483647)/2147483647)(7);
+// demo video: a plain picture with a play button, the controls come after the click
+for(const d of document.querySelectorAll('.vid')){const v=d.firstElementChild,k=d.lastElementChild;v.controls=false;k.hidden=false;k.onclick=()=>{v.controls=true;k.hidden=true;v.play();v.focus()}}
+// the big bagel
+const R=PHOTO?178:78, seeds=Array.from({length:330},()=>{const a=rnd()*6.283,r=R+34+rnd()*(300-R-62),x=(320+Math.cos(a)*r).toFixed(1),y=(312+Math.sin(a)*r).toFixed(1);return `<ellipse cx="${x}" cy="${y}" rx="6" ry="2.9" transform="rotate(${(rnd()*180).toFixed(0)} ${x} ${y})" fill="${rnd()<.16?'#3a2416':['#fbe6b8','#f3d79c','#e9c684'][rnd()*3|0]}"/>`}).join('');
+const ring=(o,i,cy)=>`M${320-o} ${cy}a${o} ${o} 0 1 0 ${2*o} 0a${o} ${o} 0 1 0 ${-2*o} 0zM${320-i} ${cy}a${i} ${i} 0 1 0 ${2*i} 0a${i} ${i} 0 1 0 ${-2*i} 0z`;
+$('huge').innerHTML=`<defs><radialGradient id="g" gradientUnits="userSpaceOnUse" cx="320" cy="312" r="300"><stop offset="${R/300}" stop-color="#a55d1c"/><stop offset="${(R+38)/300}" stop-color="#c47a34"/><stop offset="${(R+300)/600}" stop-color="#d9964c"/><stop offset=".86" stop-color="#b9692a"/><stop offset="1" stop-color="#8a4818"/></radialGradient><clipPath id="h"><circle cx="320" cy="312" r="${R+3}"/></clipPath></defs>${PHOTO?`<image href="media/${PHOTO}" x="${320-R-3}" y="${312-R-3}" width="${2*R+6}" height="${2*R+6}" preserveAspectRatio="xMidYMid slice" clip-path="url(#h)"/>`:''}<path fill-rule="evenodd" fill="url(#g)" d="${ring(300,R,312)}"/>${seeds}`;
+if(PHOTO){$('huge').removeAttribute('aria-hidden');$('huge').setAttribute('role','img');$('huge').setAttribute('aria-label','Brody Van Keuren, looking through a bagel');$('ava').style.backgroundImage=`url(media/${PHOTO})`}
+if(CLIP){const m=document.createElement(/mp4|webm/.test(CLIP)?'video':'audio');m.controls=true;m.preload='none';m.playsInline=true;m.src='media/'+CLIP;m.setAttribute('aria-label','Brody says this opener');$('clip').hidden=false;$('clip').append(m)}
+if(WEEK){$('week').textContent=' '+WEEK;$('act').textContent='My activity: '+WEEK;$('nums').hidden=false}
+if(QUOTE.words){const b=document.createElement('blockquote'),c=document.createElement('p');b.textContent='“'+QUOTE.words+'”';c.className='note';c.textContent=QUOTE.who;$('quote').append(b,c);$('quote').hidden=false}
+// 2,500 bagels: 125 x 20 on a wide screen, 72 a row on a phone
+const cv=$('field');
+function bake(){const w=cv.clientWidth,d=Math.min(devicePixelRatio||1,3),c=w<640?72:125,r=Math.ceil(2500/c),s=w/c,g=cv.getContext('2d');let x=11;const q=()=>(x=x*16807%2147483647)/2147483647;
+ cv.width=w*d;cv.height=s*r*d;cv.style.height=s*r+'px';g.scale(d,d);
+ const tone=['#d58a35','#c97b28','#e09c48','#b9691e','#dd9440'];
+ for(let i=0;i<2500;i++){g.beginPath();g.arc((i%c+.5)*s,((i/c|0)+.5)*s,s*.29,0,6.3);g.lineWidth=s*.27;g.strokeStyle=tone[q()*5|0];g.stroke();g.beginPath();const a=3.4+q()*.6;g.arc((i%c+.5)*s,((i/c|0)+.5)*s,s*.33,a,a+1.1);g.lineWidth=s*.07;g.strokeStyle='#ffe2ad';g.stroke()}}
+new ResizeObserver(bake).observe(cv);
+
+// the call
+const ph=$('call'), hero=$('hero'), log=$('log'), say=$('say'), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('ring').hidden=false;
+let t0=0,tick,raised=[],asked=false,run=0;
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0'), secs=()=>Math.round((Date.now()-t0)/1000);
+const PITCH='I cold call and email investors part-time, for a company that runs investor conferences. I want to do it full-time for you, as your SDR or BDR. What would stop you?';
+const NUM='I don’t have quota numbers I can show you. '+(WEEK?'My activity: '+WEEK+' ':'')+'You can check how I open, how I write and how I take feedback. A role play would show you all three.';
+function you(t){const p=document.createElement('p');p.className='you';p.textContent=t;log.append(p);log.scrollTop=1e6}
+function brody(t,then){const me=++run,p=document.createElement('p');log.append(p);say.replaceChildren();
+ const w=t.split(' ');let i=0;
+ const done=()=>{if(me!==run)return;run++;p.textContent=t;log.onclick=null;log.scrollTop=1e6;then()};
+ if(still)return done();
+ log.onclick=done;
+ (function step(){if(me!==run)return;p.textContent=w.slice(0,++i).join(' ');log.scrollTop=1e6;i<w.length?setTimeout(step,/[.?]$/.test(w[i-1])?240:62):setTimeout(done,150)})()}
+function opts(a){say.replaceChildren(...a.map(([t,f,c])=>{const b=document.createElement('button');b.type='button';b.textContent=t;if(c)b.className=c;b.onclick=()=>{you(t);f()};return b}));log.scrollTop=1e6;say.firstChild.focus({preventScroll:true})}
+function start(label){t0=Date.now();raised=[];asked=false;log.replaceChildren();hero.classList.remove('ringing');hero.classList.add('oncall');$('yes').disabled=$('no').disabled=true;$('rl').textContent=/^V/.test(label)?'Voicemail':'On the call';$('rs').textContent='';ph.dataset.s='live';$('stat').textContent=label+'0:00';clearInterval(tick);tick=setInterval(()=>$('stat').textContent=label+fmt(secs()),1000)}
+function answer(){start('On the call, ');
+ if(CLIP&&!/mp4|webm/.test(CLIP)){const a=new Audio('media/'+CLIP);a.controls=true;log.append(a);a.play().catch(()=>{})}
+ brody('Hi, it’s Brody. I know I’m calling out of the blue. Can I have 20 seconds to say why, and then you can hang up on me?',()=>opts([
+  ['Go on, 20 seconds',()=>brody(PITCH,ask)],
+  ['I’m busy',()=>{raised.push('busy');brody('That’s fair, so I’ll be quick. '+PITCH,ask)}],
+  ['Is this a sales call?',()=>brody('It is. I’m the product. '+PITCH,ask)]]))}
+function ask(){const a=[['Okay, what do you want?',want,'main']];
+ if(!asked)a.push(['What are your numbers?',()=>{asked=true;raised.push('wants to see numbers');brody(NUM,ask)}]);
+ a.push(['Not interested',nope]);opts(a)}
+function want(){brody('Fifteen minutes. Send me two times and I’ll take one. If neither works, I’ll send you two back.',()=>opts([
+ ['Okay, two times',()=>end('You agreed to 15 minutes','You send two times. I take one the same day.'),'main'],['I’ll think about it',()=>end('You’re thinking about it','I’d ring you again on Thursday.')]]))}
+function nope(){raised.push('not interested');brody('Okay. One question and I’ll go. Is it the role, the timing or me?',()=>opts([
+ ['We’re not hiring SDRs',()=>brody('Then I’ve rung the wrong person. If you know one founder who is hiring, I’d love the name. Thanks for picking up.',()=>bye('No SDR role open','Ask for one introduction, then stop ringing.'))],
+ ['The timing',()=>brody('Got it. I’ll put a date in and leave you alone until then. Thanks for picking up.',()=>bye('Bad timing','Ring back in the new quarter.'))],
+ ['You, honestly',()=>brody('Fair, and thanks for saying it. If you ever tell me which part, I’ll fix it. Have a good one.',()=>bye('You said no to me','Ask for one piece of feedback. Don’t ring again.'))]]))}
+function bye(o,n){opts([['Hang up',()=>end(o,n),'main']])}
+function end(o,n){run++;clearInterval(tick);const s=secs();$('n1').textContent=o;$('n2').textContent=fmt(s);$('n3').textContent=raised.length?raised.join(', ').replace(/^./,c=>c.toUpperCase()):'Nothing. You were kind.';$('n4').textContent=n;
+ $('mail').href='mailto:career.brody@gmail.com?subject='+encodeURIComponent('15 minutes')+'&body='+encodeURIComponent('Hi Brody,\n\nThese two times work for me.\n1. \n2. \n');
+ ph.dataset.s='notes';$('rl').textContent='Call ended';$('nh').focus({preventScroll:true})}
+function voicemail(){start('Voicemail, ');
+ brody('Hi, it’s Brody. You declined, so here’s the short version. I make cold calls to investors part-time and I want to make yours full-time, as your SDR or BDR. I’m at career.brody@gmail.com, or press the button and I’ll pick up. Thanks.',()=>{clearInterval(tick);opts([['Ring him back',answer,'main'],['Delete',()=>end('You declined, then deleted it','I’d try once more, by email.')]])})}
+$('yes').onclick=answer;$('no').onclick=voicemail;$('again').onclick=answer;
+$('hang').onclick=()=>end('You hung up on me','I’d try once more, by email.');
+$('shut').onclick=()=>{ph.dataset.s='ring';hero.classList.remove('oncall');$('yes').disabled=$('no').disabled=false;$('rl').textContent='Ring me again';$('rs').textContent='Answer, and I’ll start over.';$('yes').focus({preventScroll:true})};
+}
+</script>
 </body>
 </html>
